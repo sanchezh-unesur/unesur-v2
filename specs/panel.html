@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UNESUR - Panel de Control de Estudios</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1E40AF",
+                        "secondary": "#16A34A",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#0F172A",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0px", 
+                        "lg": "2px", 
+                        "xl": "4px", 
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .grid-pattern {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .dark .grid-pattern {
+            background-image: radial-gradient(#1e293b 1px, transparent 1px);
+        }
+        /* Geometric accent style */
+        .geometric-accent {
+            position: relative;
+            overflow: hidden;
+        }
+        .geometric-accent::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, transparent 50%, rgba(30, 64, 175, 0.1) 50%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside aria-label="Navegación principal" class="w-72 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hidden md:flex flex-col z-20">
+<div class="p-8 flex flex-col items-center gap-4">
+<img alt="Logo UNESUR" aria-hidden="true" class="h-20 w-auto mb-2" src="data:image/png;base64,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"/>
+<div class="text-center">
+<h1 class="text-xl font-black tracking-tighter text-primary leading-none">UNESUR</h1>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-[0.2em] mt-1">Control de Estudios</p>
+</div>
+</div>
+<nav class="flex-1 px-4 mt-4 space-y-1">
+<a aria-current="page" class="flex items-center gap-3 px-4 py-3 border-l-4 border-primary bg-primary/5 text-primary font-bold transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Inicio</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 border-l-4 border-transparent text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary transition-all font-medium" href="#">
+<span class="material-symbols-outlined">grade</span>
+<span>Notas Académicas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 border-l-4 border-transparent text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary transition-all font-medium" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span>Proceso de Inscripción</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 border-l-4 border-transparent text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary transition-all font-medium" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span>Perfil de Usuario</span>
+</a>
+</nav>
+<div class="p-6 mt-auto border-t border-slate-100 dark:border-slate-800">
+<button aria-label="Cerrar sesión" class="flex items-center gap-3 w-full px-4 py-2 text-slate-500 hover:text-red-700 transition-colors font-bold uppercase text-xs tracking-widest">
+<span class="material-symbols-outlined text-sm">logout</span>
+<span>Cerrar Sesión</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-y-auto grid-pattern relative">
+<!-- Header -->
+<header class="h-20 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md sticky top-0 z-10 px-8 flex items-center justify-between shadow-sm">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input aria-label="Buscador global" class="w-full pl-12 pr-4 py-3 bg-slate-100 dark:bg-slate-800 border-none rounded-sm focus:ring-2 focus:ring-primary/40 text-sm" placeholder="Buscar materias, trámites, reglamentos..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<button aria-label="Notificaciones" class="p-2.5 text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-sm relative transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 bg-secondary rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<button aria-label="Ajustes" class="p-2.5 text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-sm transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="h-10 w-px bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex items-center gap-4 pl-2">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100 leading-none">Carlos Pérez</p>
+<p class="text-[10px] text-primary font-black uppercase tracking-tighter mt-1">Ingeniería de Sistemas</p>
+</div>
+<div class="w-12 h-12 border-2 border-primary p-0.5">
+<img alt="Foto de perfil de Carlos Pérez" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPMt3OmmC_b3CXzSH7L0Mn8EVpUzBKIXqkwo693wfkGdehqQiVL280COb40KVeL9kE-cYb4kNfK25lv08WphHyL_0f1U5htOARFysZy5349bLGFlFNb7hskms8LWwwQI63x0b-l_zU_og4KsQ1FI3t_B0eIQT8Kjfuaiy5vJFwolVdnCHnIl47kCV3_0WsHw5Yucwx-SirgamnjhsNetDJyiYEZT8EnlJCmx9iV65liqmFNSx74VF5uvqFEFMuDv10HZruQMRliF8"/>
+</div>
+</div>
+</div>
+</header>
+<div class="p-10 max-w-7xl mx-auto w-full">
+<!-- Welcome Section -->
+<div class="mb-10 relative">
+<div class="absolute -left-10 top-0 w-1 h-full bg-primary hidden xl:block"></div>
+<h2 class="text-4xl font-black tracking-tighter mb-2 text-slate-900 dark:text-white uppercase">Panel Académico</h2>
+<p class="text-slate-500 dark:text-slate-400 font-medium max-w-2xl">Bienvenido al sistema de gestión estudiantil UNESUR. Aquí podrá visualizar su desempeño y gestionar su trayectoria universitaria.</p>
+</div>
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+<div class="bg-white dark:bg-slate-900 p-8 border border-slate-200 dark:border-slate-800 shadow-sm geometric-accent group hover:border-primary transition-colors">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-primary text-white">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<span class="text-secondary text-xs font-black bg-secondary/10 px-3 py-1 uppercase tracking-wider">Estable</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Índice Académico</p>
+<p class="text-4xl font-black text-slate-900 dark:text-white">8.5 <span class="text-xl text-slate-400 font-normal">/ 10</span></p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-8 border border-slate-200 dark:border-slate-800 shadow-sm geometric-accent group hover:border-primary transition-colors">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-secondary text-white">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<span class="text-primary text-xs font-black bg-primary/10 px-3 py-1 uppercase tracking-wider">85% Avance</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Unidades de Crédito</p>
+<p class="text-4xl font-black text-slate-900 dark:text-white">120 <span class="text-xl text-slate-400 font-normal">/ 140</span></p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-8 border border-slate-200 dark:border-slate-800 shadow-sm geometric-accent group hover:border-primary transition-colors">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-slate-900 dark:bg-slate-700 text-white">
+<span class="material-symbols-outlined">school</span>
+</div>
+<span class="text-slate-500 text-xs font-black bg-slate-100 dark:bg-slate-800 px-3 py-1 uppercase tracking-wider">Regular</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Ubicación Semestral</p>
+<p class="text-4xl font-black text-slate-900 dark:text-white">6to <span class="text-xl text-slate-400 font-normal">Semestre</span></p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+<!-- Featured: Next Class -->
+<div class="lg:col-span-2 space-y-10">
+<section aria-labelledby="proxima-clase-title">
+<h3 class="text-xl font-black mb-6 flex items-center gap-3 text-slate-900 dark:text-white uppercase tracking-tight" id="proxima-clase-title">
+<span class="w-8 h-1 bg-primary"></span>
+                                Sesión de Hoy
+                            </h3>
+<div class="relative bg-primary p-10 text-white shadow-xl">
+<!-- Grid Decoration -->
+<div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 20px 20px;"></div>
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
+<div class="space-y-6">
+<div>
+<span class="inline-block px-4 py-1.5 bg-secondary text-white text-[10px] font-black uppercase tracking-[0.2em] mb-4">Próxima: En 25 min</span>
+<h4 class="text-3xl md:text-4xl font-black tracking-tighter leading-tight uppercase">Arquitectura de<br/>Computadores</h4>
+</div>
+<div class="flex flex-wrap gap-8">
+<div class="flex items-center gap-3 text-white/90">
+<span class="material-symbols-outlined p-2 bg-white/10">location_on</span>
+<div>
+<p class="text-[10px] font-bold uppercase opacity-60">Ubicación</p>
+<p class="font-bold">Laboratorio B-204</p>
+</div>
+</div>
+<div class="flex items-center gap-3 text-white/90">
+<span class="material-symbols-outlined p-2 bg-white/10">person</span>
+<div>
+<p class="text-[10px] font-bold uppercase opacity-60">Docente</p>
+<p class="font-bold">Dr. Miguel Sánchez</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-shrink-0">
+<button class="w-full lg:w-auto px-8 py-4 bg-white text-primary font-black uppercase text-xs tracking-[0.2em] hover:bg-slate-100 transition-all shadow-lg active:translate-y-0.5">
+                                            Acceder al Material
+                                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Schedule Mini -->
+<section aria-labelledby="horario-title">
+<h3 class="text-xl font-black mb-6 flex items-center gap-3 text-slate-900 dark:text-white uppercase tracking-tight" id="horario-title">
+<span class="w-8 h-1 bg-primary"></span>
+                                Cronograma Diario
+                            </h3>
+<div class="space-y-4">
+<div class="flex items-center gap-6 bg-white dark:bg-slate-900 p-6 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-all">
+<div class="text-center min-w-[80px] border-r border-slate-100 dark:border-slate-800 pr-6">
+<p class="text-lg font-black text-slate-900 dark:text-white">08:00</p>
+<p class="text-[10px] text-slate-400 font-bold">A 10:00</p>
+</div>
+<div class="flex-1">
+<p class="font-black text-slate-900 dark:text-white uppercase tracking-tight">Algoritmos Avanzados</p>
+<p class="text-[10px] text-secondary font-black uppercase tracking-widest mt-1">Sesión Finalizada</p>
+</div>
+<div class="p-2 bg-secondary/10 text-secondary">
+<span class="material-symbols-outlined font-black">done_all</span>
+</div>
+</div>
+<div class="flex items-center gap-6 bg-primary/5 dark:bg-primary/10 p-6 border-l-4 border-primary border-y border-r border-y-primary/20 border-r-primary/20">
+<div class="text-center min-w-[80px] border-r border-primary/20 pr-6">
+<p class="text-lg font-black text-primary">10:30</p>
+<p class="text-[10px] text-primary/60 font-bold">A 12:30</p>
+</div>
+<div class="flex-1">
+<p class="font-black text-slate-900 dark:text-white uppercase tracking-tight">Arquitectura de Computadores</p>
+<p class="text-[10px] text-primary font-black uppercase tracking-widest mt-1">Siguiente en agenda</p>
+</div>
+<div class="p-2 bg-primary text-white animate-pulse">
+<span class="material-symbols-outlined">timer</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Side Column: Recent Notices -->
+<div class="space-y-10">
+<section aria-labelledby="avisos-title">
+<div class="flex justify-between items-end mb-6">
+<h3 class="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight" id="avisos-title">Cartelera</h3>
+<a class="text-[10px] text-primary font-black uppercase tracking-[0.2em] border-b-2 border-primary/20 hover:border-primary transition-all pb-1" href="#">Ver Historial</a>
+</div>
+<div class="space-y-6">
+<article class="bg-white dark:bg-slate-900 p-6 border border-slate-200 dark:border-slate-800 relative group overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="flex justify-between items-start mb-3">
+<span class="text-[9px] font-black text-primary uppercase tracking-[0.2em]">Académico / Inscripción</span>
+<span class="text-[9px] text-slate-400 font-bold">2H AGO</span>
+</div>
+<h4 class="text-sm font-black text-slate-900 dark:text-white mb-2 uppercase tracking-tight">Inscripción de Electivas</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">El proceso de selección para el ciclo 2024-I inicia el próximo lunes 15 de enero.</p>
+</article>
+<article class="bg-white dark:bg-slate-900 p-6 border border-slate-200 dark:border-slate-800 relative group overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
+<div class="flex justify-between items-start mb-3">
+<span class="text-[9px] font-black text-secondary uppercase tracking-[0.2em]">Biblioteca central</span>
+<span class="text-[9px] text-slate-400 font-bold">AYER</span>
+</div>
+<h4 class="text-sm font-black text-slate-900 dark:text-white mb-2 uppercase tracking-tight">Devolución Pendiente</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">Recordatorio de entrega: "Clean Code" (Robert C. Martin) vence este viernes.</p>
+</article>
+<article class="bg-white dark:bg-slate-900 p-6 border border-slate-200 dark:border-slate-800 relative group overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-slate-400"></div>
+<div class="flex justify-between items-start mb-3">
+<span class="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em]">Administración</span>
+<span class="text-[9px] text-slate-400 font-bold">3 DÍAS</span>
+</div>
+<h4 class="text-sm font-black text-slate-900 dark:text-white mb-2 uppercase tracking-tight">Aranceles Disponibles</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">Su comprobante de pago para el periodo extraordinario ya puede ser descargado.</p>
+</article>
+</div>
+</section>
+<!-- Support Card -->
+<section aria-labelledby="soporte-title" class="bg-slate-950 text-white p-10 relative overflow-hidden group shadow-2xl">
+<!-- Geometric Deco -->
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary opacity-20 -mr-12 -mt-12 rotate-45 group-hover:scale-110 transition-transform"></div>
+<div class="absolute bottom-0 left-0 w-16 h-16 bg-secondary opacity-20 -ml-8 -mb-8 rotate-45 group-hover:scale-110 transition-transform"></div>
+<div class="relative z-10">
+<h3 class="text-xl font-black mb-4 uppercase tracking-tighter" id="soporte-title">Soporte Técnico</h3>
+<p class="text-slate-400 text-xs font-medium mb-8 leading-relaxed uppercase tracking-wider">¿Dificultades técnicas? Nuestro equipo de IT está disponible para asistirle.</p>
+<button class="w-full py-4 bg-primary text-white text-xs font-black uppercase tracking-[0.2em] border border-primary hover:bg-transparent transition-all shadow-lg active:scale-95">
+                                    Generar Ticket
+                                </button>
+</div>
+<div class="absolute -bottom-6 -right-6 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-9xl">engineering</span>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
