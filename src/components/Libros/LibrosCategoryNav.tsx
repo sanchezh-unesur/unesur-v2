@@ -64,9 +64,15 @@ const CategoryItem = ({
   );
 };
 
-const LibrosCategoryNav = ({ categories, selectedId, onSelect, className = '' }: LibrosCategoryNavProps) => {
+interface LibrosCategoryListProps {
+  categories: BookCategory[];
+  selectedId?: string;
+  onSelect: (id: string) => void;
+}
+
+export function LibrosCategoryList({ categories, selectedId, onSelect }: LibrosCategoryListProps) {
   return (
-    <aside aria-label="Categorías de libros" className={`bg-white border border-slate-200 ${className}`}>
+    <>
       <div className="px-4 py-4 border-b border-slate-200">
         <h2 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] flex items-center gap-2">
           <span className="w-5 h-0.5 bg-primary" aria-hidden="true" />
@@ -83,6 +89,14 @@ const LibrosCategoryNav = ({ categories, selectedId, onSelect, className = '' }:
           />
         ))}
       </ul>
+    </>
+  );
+}
+
+const LibrosCategoryNav = ({ categories, selectedId, onSelect, className = '' }: LibrosCategoryNavProps) => {
+  return (
+    <aside aria-label="Categorías de libros" className={`bg-white border border-slate-200 ${className}`}>
+      <LibrosCategoryList categories={categories} selectedId={selectedId} onSelect={onSelect} />
     </aside>
   );
 };

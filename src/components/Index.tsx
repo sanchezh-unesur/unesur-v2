@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { useState, useRef, useEffect } from 'react';
-import Sidebar from './Sidebar';
+import Sidebar, { type SidebarSection } from './Sidebar';
+import { LibrosFilterProvider } from './Libros/librosFilterContext';
 
 type MenuItem =
   | { label: string; path: string }
@@ -38,10 +39,27 @@ const Index = () => {
 
   const academia = menuItems[1] as Extract<MenuItem, { children: any }>;
   const isAcademiaActive = academia.children.some((c) => pathname === c.path);
-  const variant = pathname.startsWith('/postgrado') ? 'postgrado' : 'pregrado';
+
+  const getActiveSection = (currentPath: string): SidebarSection => {
+    if (currentPath.startsWith('/postgrado')) return 'academia-postgrado';
+    if (currentPath.startsWith('/academia')) return 'academia-pregrado';
+    const firstSegment = currentPath.split('/')[1];
+    if (
+      firstSegment === 'investigacion' ||
+      firstSegment === 'extension' ||
+      firstSegment === 'fondo-editorial' ||
+      firstSegment === 'campus-virtual'
+    ) {
+      return firstSegment;
+    }
+    return 'universidad';
+  };
+
+  const activeSection = getActiveSection(pathname);
 
   return (
-    <div className="flex h-screen overflow-hidden">
+    <LibrosFilterProvider>
+      <div className="flex h-screen overflow-hidden">
       {/* Horizontal Menu - Top */}
       <div className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-slate-200 h-16 flex items-center px-6">
         <div className="flex items-center gap-8">
@@ -110,13 +128,14 @@ const Index = () => {
         </div>
       </div>
 
-      <Sidebar variant={variant} />
+      <Sidebar section={activeSection} />
 
       {/* Main Content Area */}
       <main className="flex-1 flex flex-col overflow-y-auto relative" style={{ marginTop: '64px' }}>
         <Outlet />
       </main>
-    </div>
+      </div>
+    </LibrosFilterProvider>
   );
 };
 
