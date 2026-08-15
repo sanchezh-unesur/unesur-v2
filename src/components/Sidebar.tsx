@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { LibrosCategoryList } from './Libros/LibrosCategoryNav';
 import { useLibrosFilter } from './Libros/librosFilterContext';
+import { getNavSection } from './navigation/navConfig';
 
 export type SidebarSection =
   | 'universidad'
@@ -11,41 +12,12 @@ export type SidebarSection =
   | 'fondo-editorial'
   | 'campus-virtual';
 
-type SidebarItem = {
-  label: string;
-  icon: string;
-  path: string;
-};
-
 type SidebarProps = {
   section: SidebarSection;
 };
 
-const pregradoItems: SidebarItem[] = [
-  { label: 'Oferta Académica', icon: 'school', path: '/academia' },
-];
-
-const postgradoItems: SidebarItem[] = [
-  { label: 'Creación Intelectual', icon: 'lightbulb', path: '/postgrado/creacion-intelectual' },
-  { label: 'Oferta Académica', icon: 'school', path: '/postgrado/oferta-academica' },
-  { label: 'Curso no Conducente', icon: 'menu_book', path: '/postgrado/curso-no-conducente' },
-  { label: 'Centro de Investigación', icon: 'science', path: '/postgrado/centro-investigacion' },
-  { label: 'Ediciones y Publicaciones', icon: 'edit_document', path: '/postgrado/ediciones-publicaciones' },
-  { label: 'Jardín Botánico', icon: 'yard', path: '/postgrado/jardin-botanico' },
-];
-
-const sidebarItems: Record<SidebarSection, SidebarItem[]> = {
-  universidad: [],
-  'academia-pregrado': pregradoItems,
-  'academia-postgrado': postgradoItems,
-  investigacion: [],
-  extension: [],
-  'fondo-editorial': [],
-  'campus-virtual': [],
-};
-
 const Sidebar = ({ section }: SidebarProps) => {
-  const items = sidebarItems[section] ?? [];
+  const items = getNavSection(section)?.items ?? [];
   const { categories, selectedCategoryId, selectCategory } = useLibrosFilter();
 
   return (

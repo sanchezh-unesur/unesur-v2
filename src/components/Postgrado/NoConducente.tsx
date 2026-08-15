@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import imgNoConducente from '../../assets/img/noconduce.jpg';
 import { Header } from './common/Header';
 
 const PROGRAMS_NOCONDUCENTE = [

@@ -1,30 +1,17 @@
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { useState, useRef, useEffect } from 'react';
-import Sidebar, { type SidebarSection } from './Sidebar';
+import Sidebar from './Sidebar';
 import { LibrosFilterProvider } from './Libros/librosFilterContext';
+import NavigationDrawer from './navigation/NavigationDrawer';
+import { getActiveSection, navConfig, type NavSection, type NavSectionGroup } from './navigation/navConfig';
 
-type MenuItem =
-  | { label: string; path: string }
-  | { label: string; children: { label: string; path: string }[] };
-
-const menuItems: MenuItem[] = [
-  { label: 'Universidad', path: '/' },
-  {
-    label: 'Academia',
-    children: [
-      { label: 'Pregrado', path: '/academia' },
-      { label: 'Postgrado', path: '/postgrado' },
-    ],
-  },
-  { label: 'Investigación', path: '/investigacion' },
-  { label: 'Extensión', path: '/extension' },
-  { label: 'Fondo Editorial', path: '/fondo-editorial' },
-  { label: 'Campus Virtual', path: '/campus-virtual' },
-];
+const isNavSectionGroup = (section: NavSection): section is NavSectionGroup =>
+  'children' in section;
 
 const Index = () => {
   const { pathname } = useLocation();
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -37,23 +24,9 @@ const Index = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const academia = menuItems[1] as Extract<MenuItem, { children: any }>;
-  const isAcademiaActive = academia.children.some((c) => pathname === c.path);
-
-  const getActiveSection = (currentPath: string): SidebarSection => {
-    if (currentPath.startsWith('/postgrado')) return 'academia-postgrado';
-    if (currentPath.startsWith('/academia')) return 'academia-pregrado';
-    const firstSegment = currentPath.split('/')[1];
-    if (
-      firstSegment === 'investigacion' ||
-      firstSegment === 'extension' ||
-      firstSegment === 'fondo-editorial' ||
-      firstSegment === 'campus-virtual'
-    ) {
-      return firstSegment;
-    }
-    return 'universidad';
-  };
+  const academiaSection = navConfig.find(isNavSectionGroup);
+  const isAcademiaActive =
+    academiaSection?.children.some((child) => 'path' in child && pathname === child.path) ?? false;
 
   const activeSection = getActiveSection(pathname);
 
@@ -63,6 +36,18 @@ const Index = () => {
       {/* Horizontal Menu - Top */}
       <div className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-slate-200 h-16 flex items-center px-6">
         <div className="flex items-center gap-8">
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(true)}
+            aria-label="Abrir menú"
+            aria-expanded={drawerOpen}
+            aria-controls="navigation-drawer"
+            className="md:hidden p-2 -ml-2 text-slate-600 hover:text-primary transition-colors"
+          >
+            <span className="material-symbols-outlined" aria-hidden="true">
+              menu
+            </span>
+          </button>
           <div className="flex items-center gap-3">
             <img
               alt="Logo UNESUR"
@@ -74,13 +59,13 @@ const Index = () => {
 
             </div>
           </div>
-          <nav className="flex items-center gap-1 ml-8">
-            {menuItems.map((item) =>
-              'path' in item ? (
+          <nav className="hidden md:flex items-center gap-1 ml-8">
+            {navConfig.map((entry) =>
+              'path' in entry ? (
                 <NavLink
-                  key={item.label}
-                  to={item.path}
-                  end={item.path === '/'}
+                  key={entry.id}
+                  to={entry.path}
+                  end={entry.path === '/'}
                   className={({ isActive }) =>
                     `px-4 py-2 text-sm font-bold uppercase tracking-wider transition-all ${isActive
                       ? 'text-primary border-b-2 border-primary'
@@ -88,10 +73,10 @@ const Index = () => {
                     }`
                   }
                 >
-                  {item.label}
+                  {entry.label}
                 </NavLink>
               ) : (
-                <div key={item.label} className="relative" ref={dropdownRef}>
+                <div key={entry.id} className="relative" ref={dropdownRef}>
                   <button
                     onClick={() => setDropdownOpen((prev) => !prev)}
                     className={`px-4 py-2 text-sm font-bold uppercase tracking-wider transition-all border-b-2 ${isAcademiaActive || dropdownOpen
@@ -99,26 +84,28 @@ const Index = () => {
                         : 'text-slate-600 border-transparent hover:text-primary hover:border-primary/50'
                       }`}
                   >
-                    {item.label}
+                    {entry.label}
                   </button>
                   {dropdownOpen && (
                     <div className="absolute top-full left-0 mt-0 bg-white border border-slate-200 shadow-lg rounded min-w-[180px] py-1">
-                      {item.children.map((child) => (
-                        <NavLink
-                          key={child.label}
-                          to={child.path}
-                          end
-                          onClick={() => setDropdownOpen(false)}
-                          className={({ isActive }) =>
-                            `block px-4 py-2 text-sm font-bold uppercase tracking-wider transition-all ${isActive
-                              ? 'text-primary bg-slate-50'
-                              : 'text-slate-600 hover:text-primary hover:bg-slate-50'
-                            }`
-                          }
-                        >
-                          {child.label}
-                        </NavLink>
-                      ))}
+                      {entry.children.map((child) =>
+                        'path' in child ? (
+                          <NavLink
+                            key={child.label}
+                            to={child.path}
+                            end
+                            onClick={() => setDropdownOpen(false)}
+                            className={({ isActive }) =>
+                              `block px-4 py-2 text-sm font-bold uppercase tracking-wider transition-all ${isActive
+                                ? 'text-primary bg-slate-50'
+                                : 'text-slate-600 hover:text-primary hover:bg-slate-50'
+                              }`
+                            }
+                          >
+                            {child.label}
+                          </NavLink>
+                        ) : null
+                      )}
                     </div>
                   )}
                 </div>
@@ -134,6 +121,13 @@ const Index = () => {
       <main className="flex-1 flex flex-col overflow-y-auto relative" style={{ marginTop: '64px' }}>
         <Outlet />
       </main>
+
+      <NavigationDrawer
+          id="navigation-drawer"
+          open={drawerOpen}
+          onClose={() => setDrawerOpen(false)}
+          activeSection={activeSection}
+        />
       </div>
     </LibrosFilterProvider>
   );
