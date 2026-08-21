@@ -6,30 +6,12 @@ const MB = 1024 * 1024;
 export const SAMPLE_CATEGORIES: BookCategory[] = [
   { id: 'all', name: 'Visión General' },
   {
-    id: 'descargas',
-    name: 'Todas las Descargas',
-    children: [
-      { id: 'nuevo-ingreso', name: 'Nuevo Ingreso' },
-      { id: 'graduandos', name: 'Asuntos para Graduandos y Egresados' },
-      { id: 'pasantia', name: 'Pasantía' },
-      { id: 'equivalencias', name: 'Equivalencias-Convalidaciones' },
-      { id: 'trabajo-grado', name: 'Trabajo de Grado' },
-    ],
-  },
-  {
     id: 'direccion-academica',
     name: 'Dirección Académica',
-    children: [
-      { id: 'libros', name: 'Libros' },
-      { id: 'talento-humano', name: 'Talento Humano' },
-    ],
   },
   {
     id: 'postgrado',
     name: 'Postgrado',
-    children: [
-      { id: 'tesis', name: 'Tesis' },
-    ],
   },
 ];
 
