@@ -1,0 +1,81 @@
+{
+  "kind": "collectionType",
+  "collectionName": "autoridads",
+  "info": {
+    "singularName": "autoridad",
+    "pluralName": "autoridades",
+    "displayName": "Autoridades Universitarias",
+    "description": "Rector, Secretario General, Directores y Coordinadores"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "apellido": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "cargo": {
+      "type": "enumeration",
+      "enum": [
+        "Rector",
+        "Secretario General",
+        "Vicerrector Académico",
+        "Vicerrector Administrativo",
+        "Director",
+        "Coordinador"
+      ],
+      "required": true
+    },
+    "dependencia": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "email": {
+      "type": "email"
+    },
+    "telefono": {
+      "type": "string",
+      "maxLength": 50
+    },
+    "foto": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "biografia": {
+      "type": "richtext"
+    },
+    "cargoGaceta": {
+      "type": "string",
+      "maxLength": 255,
+      "description": "Ej: Gaceta oficial N° 40.268 de fecha 09/10/2013"
+    },
+    "fechaInicio": {
+      "type": "date"
+    },
+    "fechaFin": {
+      "type": "date"
+    },
+    "orden": {
+      "type": "integer",
+      "default": 0,
+      "min": 0
+    },
+    "activo": {
+      "type": "boolean",
+      "default": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "nombre"
+    }
+  }
+}
