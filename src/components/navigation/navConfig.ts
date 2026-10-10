@@ -21,7 +21,16 @@ type NavSectionLeaf = Extract<NavSection, { id: SidebarSection }>;
 export type NavSectionGroup = Extract<NavSection, { id: 'academia' }>;
 
 export const navConfig: NavSection[] = [
-  { id: 'universidad', label: 'Universidad', path: '/', items: [], kind: 'nav' },
+  {
+    id: 'universidad',
+    label: 'Universidad',
+    path: '/',
+    items: [
+      { label: 'Autoridades', icon: 'groups', path: '/universidad/autoridades' },
+      { label: 'Decreto de Creación', icon: 'description', path: '/universidad/decreto-creacion' },
+    ],
+    kind: 'nav',
+  },
   {
     id: 'academia',
     label: 'Academia',

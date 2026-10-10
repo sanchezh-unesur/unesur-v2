@@ -4,6 +4,8 @@ import OfertaAcademicaPage from './components/OfertaAcademica/OfertaAcademicaPag
 import LibrosPage from './components/Libros/LibrosPage'
 import Dashboard from './components/Dashboard'
 import Extension from './components/Extension'
+import Autoridades from './components/Autoridades/Autoridades'
+import DecretoCreacion from './components/DecretoCreacion/DecretoCreacion'
 import CreacionIntelectual from './components/Postgrado/CreacionIntelectual'
 import OfertaAcademica from './components/Postgrado/OfertaAcademica'
 import NoConducente from './components/Postgrado/NoConducente'
@@ -20,6 +22,8 @@ const router = createBrowserRouter([
       { path: 'extension', element: <Extension /> },
       { path: 'fondo-editorial', element: <LibrosPage /> },
       { path: 'campus-virtual', element: <Dashboard /> },
+      { path: 'universidad/autoridades', element: <Autoridades /> },
+      { path: 'universidad/decreto-creacion', element: <DecretoCreacion /> },
       { path: 'postgrado/creacion-intelectual', element: <CreacionIntelectual /> },
       { path: 'postgrado/oferta-academica', element: <OfertaAcademica /> },
       { path: 'postgrado/curso-no-conducente', element: <NoConducente /> },
