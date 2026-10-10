@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
+
+@import "tailwindcss";
+@source "../src/**/*.tsx";
+
+@theme {
+  --color-primary: #1E40AF;
+  --color-secondary: #16A34A;
+  --color-accent: #1E40AF;
+  --color-background-light: #F8FAFC;
+  --color-background-dark: #0F172A;
+  --color-secondary-text: #6B7280;
+  --font-family-display: "Inter", sans-serif;
+}
+
+:root {
+  --color-primary: #1E40AF;
+  --color-secondary: #16A34A;
+  --color-accent: #1E40AF;
+  --color-background-light: #F8FAFC;
+  --color-background-dark: #0F172A;
+  --color-secondary-text: #6B7280;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.grid-pattern {
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .grid-pattern {
+  background-image: radial-gradient(#1e293b 1px, transparent 1px);
+}
+
+.geometric-accent {
+  position: relative;
+  overflow: hidden;
+}
+
+.geometric-accent::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, transparent 50%, rgba(30, 64, 175, 0.1) 50%);
+}
