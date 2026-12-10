@@ -412,7 +412,7 @@ const DecretoCreacion = () => {
         breadcrumbs={[{ label: 'Universidad', url: '/' }, { label: 'Decreto de Creación' }]}
         title={decreto?.titulo || 'Decreto de Creación'}
         icon="description"
-        description="Fundamento legal de la Universidad Nacional Experimental Sur del Lago Jesús María Semprum."
+        description="Fundamento legal de la Universidad Nacional Experimental Sur del Lago «Jesús María Semprúm»."
       />
 
       <div className="p-6 md:p-10 max-w-5xl mx-auto w-full">
