@@ -1,0 +1,39 @@
+[
+  {
+    "nombre": "Santa Bárbara del Zulia",
+    "tipo": "Sede principal",
+    "ubicacion": "Santa Bárbara del Zulia, municipio Colón, estado Zulia",
+    "orden": 1,
+    "activo": true
+  },
+  {
+    "nombre": "Santa Cruz de Mora",
+    "tipo": "Núcleo",
+    "orden": 2,
+    "activo": true
+  },
+  {
+    "nombre": "Marco Tulio Carrillo",
+    "tipo": "Núcleo",
+    "orden": 3,
+    "activo": true
+  },
+  {
+    "nombre": "Jesús María Semprúm",
+    "tipo": "Sede",
+    "orden": 4,
+    "activo": true
+  },
+  {
+    "nombre": "Miguel Ángel Prado",
+    "tipo": "Sede",
+    "orden": 5,
+    "activo": true
+  },
+  {
+    "nombre": "Francisco Javier Pulgar",
+    "tipo": "Sede",
+    "orden": 6,
+    "activo": true
+  }
+]

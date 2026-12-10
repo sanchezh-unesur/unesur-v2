@@ -1,0 +1,40 @@
+{
+  "kind": "singleType",
+  "info": {
+    "singularName": "contacto",
+    "pluralName": "contactos",
+    "displayName": "Contacto Institucional",
+    "description": "Direcciones, teléfonos y redes sociales de la universidad"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "direccionPrincipal": {
+      "type": "text"
+    },
+    "direccionRectorado": {
+      "type": "text"
+    },
+    "telefonos": {
+      "type": "text",
+      "description": "Un teléfono por línea"
+    },
+    "instagram": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "facebook": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "youtube": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "email": {
+      "type": "email"
+    }
+  }
+}
