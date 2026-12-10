@@ -68,7 +68,7 @@ const CreacionIntelectual = () => {
       </div> */}
 
       <Header
-        breadcrumbs={[{ label: 'Academia' }, { label: 'Postgrado', url: '/postgrado' }, { label: 'Creación Intelectual' }]}
+        breadcrumbs={[{ label: 'Investigación', url: '/investigacion' }, { label: 'Creación Intelectual' }]}
         title='Dirección General de Creación Intelectual'
         icon='lightbulb'
         description='Órgano académico estratégico responsable de planificar, ejecutar y evaluar las políticas de Investigación y Postgrado de la universidad.'

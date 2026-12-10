@@ -63,7 +63,7 @@ const NoConducente = () => {
   return (
     <div className="flex-1 flex flex-col overflow-y-auto grid-pattern relative">
       <Header
-        breadcrumbs={[{ label: 'Academia' }, { label: 'Postgrado', url: '/postgrado' }, { label: 'Cursos No Conducentes' }]}
+        breadcrumbs={[{ label: 'Investigación', url: '/investigacion' }, { label: 'Cursos No Conducentes' }]}
         title='Cursos No Conducentes a Grado Académico'
         icon='menu_book'
         description='Programas de Postgrado no conducentes a grado académico, acreditables y no acreditables.'

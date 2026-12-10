@@ -320,6 +320,207 @@ function blockText(node: unknown): string {
   return '';
 }
 
+// Mirrors the Strapi `resena-historica` collection type
+// (unesur-strapi/src/api/resena-historica/content-types/resena-historica/schema.json).
+export interface ResenaHistoricaImagen {
+  url: string;
+  alternativeText?: string;
+}
+
+export interface ResenaHistorica {
+  id: number;
+  titulo: string;
+  contenido: string;
+  imagen: ResenaHistoricaImagen | null;
+  orden: number;
+  slug: string;
+}
+
+const RESENA_HISTORICA_QUERY =
+  '/api/resena-historicas?populate=imagenPrincipal&sort=orden:asc&pagination[pageSize]=100';
+
+// Fetch the university historical review entries, ordered by `orden` ascending.
+export async function getResenasHistoricas(signal?: AbortSignal): Promise<ResenaHistorica[]> {
+  let response: Response;
+  try {
+    response = await fetch(`${STRAPI_URL}${RESENA_HISTORICA_QUERY}`, { signal });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'AbortError') throw error;
+    throw new Error('No se pudo conectar con el servidor de contenidos. Intente de nuevo.');
+  }
+  if (!response.ok) {
+    throw new Error('No se pudo cargar la reseña histórica. Intente de nuevo.');
+  }
+  const payload: unknown = await response.json();
+  return extractItems(payload)
+    .map(normalizeResenaHistorica)
+    .sort((a, b) => a.orden - b.orden);
+}
+
+// Fetch a single historical review entry by slug (falls back to numeric id).
+// Resolves to null when the entry is absent (e.g. draft unpublished).
+export async function getResenaHistorica(
+  identifier: string,
+  signal?: AbortSignal
+): Promise<ResenaHistorica | null> {
+  const filter = /^\d+$/.test(identifier)
+    ? `filters[id][$eq]=${identifier}`
+    : `filters[slug][$eq]=${encodeURIComponent(identifier)}`;
+  let response: Response;
+  try {
+    response = await fetch(
+      `${STRAPI_URL}/api/resena-historicas?${filter}&populate=imagenPrincipal&pagination[pageSize]=1`,
+      { signal }
+    );
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'AbortError') throw error;
+    throw new Error('No se pudo conectar con el servidor de contenidos. Intente de nuevo.');
+  }
+  if (!response.ok) {
+    throw new Error('No se pudo cargar la reseña histórica. Intente de nuevo.');
+  }
+  const payload: unknown = await response.json();
+  const items = extractItems(payload);
+  if (items.length === 0) return null;
+  return normalizeResenaHistorica(items[0]);
+}
+
+// Strapi v4 nests collection fields under `attributes`; v5 returns them flat.
+// This normalizer tolerates both shapes.
+function normalizeResenaHistorica(raw: unknown): ResenaHistorica {
+  const record =
+    typeof raw === 'object' && raw !== null ? (raw as Record<string, unknown>) : {};
+  const attributes = record['attributes'];
+  const fields =
+    typeof attributes === 'object' && attributes !== null
+      ? (attributes as Record<string, unknown>)
+      : record;
+  return {
+    id: asNumber(record['id']),
+    titulo: asString(fields['titulo']),
+    contenido: normalizeRichText(fields['contenido']),
+    imagen: normalizeFoto(fields['imagenPrincipal']),
+    orden: asNumber(fields['orden']),
+    slug: asString(fields['slug']),
+  };
+}
+
+// Mirrors the `tipo` enumeration of the Strapi `sede` collection type
+// (unesur-strapi/src/api/sede/content-types/sede/schema.json).
+export type SedeTipo = 'Sede principal' | 'Núcleo' | 'Sede';
+
+export interface Sede {
+  id: number;
+  nombre: string;
+  tipo: SedeTipo;
+  ubicacion?: string;
+  orden: number;
+  activo: boolean;
+}
+
+const SEDES_QUERY =
+  '/api/sedes?sort=orden:asc&filters[activo][$eq]=true&pagination[pageSize]=100';
+
+// Fetch the university campuses, ordered by `orden` ascending.
+export async function getSedes(signal?: AbortSignal): Promise<Sede[]> {
+  let response: Response;
+  try {
+    response = await fetch(`${STRAPI_URL}${SEDES_QUERY}`, { signal });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'AbortError') throw error;
+    throw new Error('No se pudo conectar con el servidor de contenidos. Intente de nuevo.');
+  }
+  if (!response.ok) {
+    throw new Error('No se pudieron cargar las sedes. Intente de nuevo.');
+  }
+  const payload: unknown = await response.json();
+  return extractItems(payload)
+    .map(normalizeSede)
+    .sort((a, b) => a.orden - b.orden);
+}
+
+// Strapi v4 nests collection fields under `attributes`; v5 returns them flat.
+function normalizeSede(raw: unknown): Sede {
+  const record =
+    typeof raw === 'object' && raw !== null ? (raw as Record<string, unknown>) : {};
+  const attributes = record['attributes'];
+  const fields =
+    typeof attributes === 'object' && attributes !== null
+      ? (attributes as Record<string, unknown>)
+      : record;
+  return {
+    id: asNumber(record['id']),
+    nombre: asString(fields['nombre']),
+    tipo: asString(fields['tipo']) as SedeTipo,
+    ubicacion: asString(fields['ubicacion']) || undefined,
+    orden: asNumber(fields['orden']),
+    activo: fields['activo'] !== false,
+  };
+}
+
+// Mirrors the Strapi `contacto` single type
+// (unesur-strapi/src/api/contacto/content-types/contacto/schema.json).
+export interface Contacto {
+  direccionPrincipal?: string;
+  direccionRectorado?: string;
+  telefonos: string[];
+  instagram?: string;
+  facebook?: string;
+  youtube?: string;
+  email?: string;
+}
+
+const CONTACTO_QUERY = '/api/contacto';
+
+// Fetch the institutional contact single type.
+// Resolves to null when the entry is absent (e.g. draft unpublished).
+export async function getContacto(signal?: AbortSignal): Promise<Contacto | null> {
+  let response: Response;
+  try {
+    response = await fetch(`${STRAPI_URL}${CONTACTO_QUERY}`, { signal });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'AbortError') throw error;
+    throw new Error('No se pudo conectar con el servidor de contenidos. Intente de nuevo.');
+  }
+  if (response.status === 404) return null;
+  if (!response.ok) {
+    throw new Error('No se pudo cargar la información de contacto. Intente de nuevo.');
+  }
+  const payload: unknown = await response.json();
+  const single = extractSingle(payload);
+  if (single === null) return null;
+  return normalizeContacto(single);
+}
+
+// `telefonos` is a plain text field with one number per line (no Strapi
+// components in this project); blank lines and padding are dropped.
+function splitPhoneLines(value: unknown): string[] {
+  return asString(value)
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+// Strapi v4 nests single-type fields under `attributes`; v5 returns them flat.
+function normalizeContacto(raw: unknown): Contacto | null {
+  if (typeof raw !== 'object' || raw === null) return null;
+  const record = raw as Record<string, unknown>;
+  const attributes = record['attributes'];
+  const fields =
+    typeof attributes === 'object' && attributes !== null
+      ? (attributes as Record<string, unknown>)
+      : record;
+  return {
+    direccionPrincipal: asString(fields['direccionPrincipal']) || undefined,
+    direccionRectorado: asString(fields['direccionRectorado']) || undefined,
+    telefonos: splitPhoneLines(fields['telefonos']),
+    instagram: asString(fields['instagram']) || undefined,
+    facebook: asString(fields['facebook']) || undefined,
+    youtube: asString(fields['youtube']) || undefined,
+    email: asString(fields['email']) || undefined,
+  };
+}
+
 // Strapi v4 nests single-type fields under `attributes`; v5 returns them flat.
 // This normalizer tolerates both shapes.
 function normalizeDecreto(raw: unknown): DecretoCreacion | null {
