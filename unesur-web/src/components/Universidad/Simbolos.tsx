@@ -29,7 +29,7 @@ const Simbolos = () => (
         row so the text never has to share a narrow column with it. */}
     <div className="mt-10">
       <h3 className={`${LABEL_CLASSES} mb-3`}>Logo institucional</h3>
-      <div className="border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-center px-6 py-10 md:py-14">
+      <div className="border border-slate-200 bg-slate-50 flex items-center justify-center px-6 py-10 md:py-14">
         <img
           src={logoUnesur}
           alt="Logo institucional de la UNESUR"

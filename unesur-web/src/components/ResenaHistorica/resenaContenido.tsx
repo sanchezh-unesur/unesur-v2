@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 // headings, lists, quotes and fenced code at block level; bold/italic/
 // code/links/strikethrough inline. CMS content never uses dangerouslySetInnerHTML.
 const PARAGRAPH_CLASSES =
-  'text-slate-600 dark:text-slate-300 text-sm font-medium leading-relaxed';
+  'text-slate-600 text-sm font-medium leading-relaxed';
 
 // Only render links with safe targets: absolute http(s) or site-relative paths.
 const isSafeLinkUrl = (url: string): boolean =>
@@ -65,7 +65,7 @@ const renderInline = (text: string, keyBase: string): ReactNode[] => {
         nodes.push(
           <strong
             key={`${keyBase}-${key++}`}
-            className="font-extrabold text-slate-900 dark:text-white"
+            className="font-extrabold text-slate-900"
           >
             {renderInline(text.slice(cursor + 2, close), `${keyBase}-b${key}`)}
           </strong>
@@ -83,7 +83,7 @@ const renderInline = (text: string, keyBase: string): ReactNode[] => {
         nodes.push(
           <strong
             key={`${keyBase}-${key++}`}
-            className="font-extrabold text-slate-900 dark:text-white"
+            className="font-extrabold text-slate-900"
           >
             {renderInline(text.slice(cursor + 2, close), `${keyBase}-b${key}`)}
           </strong>
@@ -116,7 +116,7 @@ const renderInline = (text: string, keyBase: string): ReactNode[] => {
         nodes.push(
           <code
             key={`${keyBase}-${key++}`}
-            className="bg-slate-100 dark:bg-slate-800 text-primary dark:text-slate-100 px-1 py-0.5 text-[13px] font-mono"
+            className="bg-slate-100 text-primary px-1 py-0.5 text-[13px] font-mono"
           >
             {text.slice(cursor + 1, close)}
           </code>
@@ -246,7 +246,7 @@ export const renderResenaContenido = (
           return (
             <h3
               key={keyBase}
-              className="text-lg font-black uppercase tracking-tight text-slate-900 dark:text-white"
+              className="text-lg font-black uppercase tracking-tight text-slate-900"
             >
               {renderInline(content, keyBase)}
             </h3>
@@ -269,7 +269,7 @@ export const renderResenaContenido = (
         return (
           <ul
             key={keyBase}
-            className="list-disc marker:text-primary pl-6 space-y-2 text-slate-600 dark:text-slate-300 text-sm font-medium leading-relaxed"
+            className="list-disc marker:text-primary pl-6 space-y-2 text-slate-600 text-sm font-medium leading-relaxed"
           >
             {lines.map((line, lineIndex) => (
               <li key={`${keyBase}-li${lineIndex}`}>
@@ -290,7 +290,7 @@ export const renderResenaContenido = (
         return (
           <ol
             key={keyBase}
-            className="list-decimal marker:text-primary pl-6 space-y-2 text-slate-600 dark:text-slate-300 text-sm font-medium leading-relaxed"
+            className="list-decimal marker:text-primary pl-6 space-y-2 text-slate-600 text-sm font-medium leading-relaxed"
           >
             {lines.map((line, lineIndex) => (
               <li key={`${keyBase}-li${lineIndex}`}>
@@ -311,7 +311,7 @@ export const renderResenaContenido = (
         return (
           <blockquote
             key={keyBase}
-            className="border-l-4 border-primary/40 bg-primary/5 pl-4 pr-3 py-2 text-slate-600 dark:text-slate-300 text-sm font-medium italic leading-relaxed"
+            className="border-l-4 border-primary/40 bg-primary/5 pl-4 pr-3 py-2 text-slate-600 text-sm font-medium italic leading-relaxed"
           >
             {renderInlineLines(
               lines.map((line) => line.replace(/^\s*>\s?/, '')),
@@ -329,7 +329,7 @@ export const renderResenaContenido = (
         return (
           <pre
             key={keyBase}
-            className="bg-slate-900 dark:bg-slate-800 text-slate-100 p-4 overflow-x-auto text-[13px] font-mono leading-relaxed"
+            className="bg-slate-900 text-slate-100 p-4 overflow-x-auto text-[13px] font-mono leading-relaxed"
           >
             <code>{lines.slice(1, -1).join('\n')}</code>
           </pre>

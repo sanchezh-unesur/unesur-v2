@@ -44,13 +44,13 @@ const Autoridades = () => {
 
       <div className="p-6 md:p-10 max-w-7xl mx-auto w-full">
         {loadState === 'loading' && (
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
+          <div className="bg-white border border-slate-200 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
             <div className="inline-flex items-center justify-center w-20 h-20 bg-primary/10 mb-8">
               <span className="material-symbols-outlined text-primary text-5xl animate-spin">
                 progress_activity
               </span>
             </div>
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tighter mb-3">
+            <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter mb-3">
               Cargando autoridades
             </h2>
             <p className="text-slate-500 text-sm font-medium leading-relaxed mb-8">
@@ -63,11 +63,11 @@ const Autoridades = () => {
         )}
 
         {loadState === 'error' && (
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-red-50 dark:bg-red-950 mb-8">
+          <div className="bg-white border border-slate-200 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-red-50 mb-8">
               <span className="material-symbols-outlined text-red-600 text-5xl">error</span>
             </div>
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tighter mb-3">
+            <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter mb-3">
               No se pudo cargar la información
             </h2>
             <p className="text-slate-500 text-sm font-medium leading-relaxed mb-8">{errorMessage}</p>
@@ -82,11 +82,11 @@ const Autoridades = () => {
         )}
 
         {loadState === 'ready' && authorities.length === 0 && (
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
+          <div className="bg-white border border-slate-200 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
             <div className="inline-flex items-center justify-center w-20 h-20 bg-primary/10 mb-8">
               <span className="material-symbols-outlined text-primary text-5xl">groups</span>
             </div>
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tighter mb-3">
+            <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter mb-3">
               Sin autoridades registradas
             </h2>
             <p className="text-slate-500 text-sm font-medium leading-relaxed mb-8">

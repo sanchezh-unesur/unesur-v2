@@ -50,7 +50,7 @@ const UniversidadLanding = () => (
             </span>
           ))}
         </div>
-        <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-slate-900 dark:text-white leading-tight">
+        <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-slate-900 leading-tight">
           {INSTITUTIONAL_NAME}
         </h2>
         <p className={`${LEAD_CLASSES} mt-5`}>{EXTRACTO}</p>
@@ -79,14 +79,14 @@ const UniversidadLanding = () => (
       {/* Datos generales */}
       <section className={SECTION_CARD}>
         <SectionHeading icon="account_balance">Datos generales</SectionHeading>
-        <dl className="divide-y divide-slate-200 dark:divide-slate-700">
+        <dl className="divide-y divide-slate-200">
           {DATOS_GENERALES.map((row) => (
             <div
               key={row.label}
               className="grid gap-1 md:grid-cols-[220px_1fr] md:gap-6 py-3 first:pt-0 last:pb-0"
             >
               <dt className={`${LABEL_CLASSES} md:pt-0.5`}>{row.label}</dt>
-              <dd className="text-slate-700 dark:text-slate-200 text-sm md:text-base font-medium leading-relaxed">
+              <dd className="text-slate-700 text-sm md:text-base font-medium leading-relaxed">
                 {row.value}
               </dd>
             </div>

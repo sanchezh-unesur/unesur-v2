@@ -33,12 +33,12 @@ const ResenaTimelineCard = ({
       aria-label={`Leer reseña: ${entry.titulo}`}
       className="block group"
     >
-      <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm geometric-accent overflow-hidden transition-all group-hover:border-primary/60 group-hover:shadow-lg">
+      <article className="bg-white border border-slate-200 shadow-sm geometric-accent overflow-hidden transition-all group-hover:border-primary/60 group-hover:shadow-lg">
         <div
           className={`relative overflow-hidden h-28 md:h-32 ${
             showImage
-              ? 'bg-slate-100 dark:bg-slate-800'
-              : 'bg-gradient-to-r from-white via-white to-primary dark:from-slate-900 dark:via-slate-900 dark:to-primary'
+              ? 'bg-slate-100'
+              : 'bg-gradient-to-r from-white via-white to-primary'
           }`}
         >
           {showImage && (
@@ -54,7 +54,7 @@ const ResenaTimelineCard = ({
                   always sits on a calm surface. */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-white/0 dark:from-slate-900 dark:via-slate-900/80 dark:to-slate-900/0"
+                className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-white/0"
               />
             </>
           )}
@@ -76,7 +76,7 @@ const ResenaTimelineCard = ({
             <span className="inline-block w-6 h-0.5 bg-secondary" aria-hidden="true" />
             Capítulo {badge}
           </p>
-          <h2 className="text-lg md:text-xl font-black uppercase tracking-tight text-slate-900 dark:text-white leading-tight group-hover:text-primary transition-colors">
+          <h2 className="text-lg md:text-xl font-black uppercase tracking-tight text-slate-900 leading-tight group-hover:text-primary transition-colors">
             {entry.titulo}
           </h2>
         </div>
@@ -124,13 +124,13 @@ const ResenaHistorica = () => {
 
       <div className="p-6 md:p-10 max-w-5xl mx-auto w-full">
         {loadState === 'loading' && (
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
+          <div className="bg-white border border-slate-200 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
             <div className="inline-flex items-center justify-center w-20 h-20 bg-primary/10 mb-8">
               <span className="material-symbols-outlined text-primary text-5xl animate-spin">
                 progress_activity
               </span>
             </div>
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tighter mb-3">
+            <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter mb-3">
               Cargando reseña
             </h2>
             <p className="text-slate-500 text-sm font-medium leading-relaxed mb-8">
@@ -143,11 +143,11 @@ const ResenaHistorica = () => {
         )}
 
         {loadState === 'error' && (
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-red-50 dark:bg-red-950 mb-8">
+          <div className="bg-white border border-slate-200 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-red-50 mb-8">
               <span className="material-symbols-outlined text-red-600 text-5xl">error</span>
             </div>
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tighter mb-3">
+            <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter mb-3">
               No se pudo cargar la información
             </h2>
             <p className="text-slate-500 text-sm font-medium leading-relaxed mb-8">{errorMessage}</p>
@@ -162,11 +162,11 @@ const ResenaHistorica = () => {
         )}
 
         {loadState === 'ready' && entries.length === 0 && (
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
+          <div className="bg-white border border-slate-200 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
             <div className="inline-flex items-center justify-center w-20 h-20 bg-primary/10 mb-8">
               <span className="material-symbols-outlined text-primary text-5xl">history_edu</span>
             </div>
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tighter mb-3">
+            <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter mb-3">
               Historia en construcción
             </h2>
             <p className="text-slate-500 text-sm font-medium leading-relaxed mb-8">
@@ -191,7 +191,7 @@ const ResenaHistorica = () => {
                   {/* Timeline node */}
                   <span
                     aria-hidden="true"
-                    className="absolute -left-6 md:-left-8 top-8 h-4 w-4 bg-primary border-2 border-white dark:border-slate-900 shadow"
+                    className="absolute -left-6 md:-left-8 top-8 h-4 w-4 bg-primary border-2 border-white shadow"
                   />
                   <ResenaTimelineCard
                     entry={entry}

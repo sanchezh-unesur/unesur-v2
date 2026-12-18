@@ -22,7 +22,7 @@ const formatFecha = (value?: string): string => {
 // fenced code); inline level renders bold/italic/code/links/strikethrough
 // as React elements so CMS content never needs dangerouslySetInnerHTML.
 const PARAGRAPH_CLASSES =
-  'text-slate-600 dark:text-slate-300 text-sm font-medium leading-relaxed';
+  'text-slate-600 text-sm font-medium leading-relaxed';
 
 // Only render links with safe targets: absolute http(s) or site-relative paths.
 const isSafeLinkUrl = (url: string): boolean =>
@@ -83,7 +83,7 @@ const renderInline = (text: string, keyBase: string): ReactNode[] => {
         nodes.push(
           <strong
             key={`${keyBase}-${key++}`}
-            className="font-extrabold text-slate-900 dark:text-white"
+            className="font-extrabold text-slate-900"
           >
             {renderInline(text.slice(cursor + 2, close), `${keyBase}-b${key}`)}
           </strong>
@@ -101,7 +101,7 @@ const renderInline = (text: string, keyBase: string): ReactNode[] => {
         nodes.push(
           <strong
             key={`${keyBase}-${key++}`}
-            className="font-extrabold text-slate-900 dark:text-white"
+            className="font-extrabold text-slate-900"
           >
             {renderInline(text.slice(cursor + 2, close), `${keyBase}-b${key}`)}
           </strong>
@@ -134,7 +134,7 @@ const renderInline = (text: string, keyBase: string): ReactNode[] => {
         nodes.push(
           <code
             key={`${keyBase}-${key++}`}
-            className="bg-slate-100 dark:bg-slate-800 text-primary dark:text-slate-100 px-1 py-0.5 text-[13px] font-mono"
+            className="bg-slate-100 text-primary px-1 py-0.5 text-[13px] font-mono"
           >
             {text.slice(cursor + 1, close)}
           </code>
@@ -262,7 +262,7 @@ const renderParagraphs = (text: string): ReactNode[] => {
           return (
             <h3
               key={keyBase}
-              className="text-lg font-black uppercase tracking-tight text-slate-900 dark:text-white"
+              className="text-lg font-black uppercase tracking-tight text-slate-900"
             >
               {renderInline(content, keyBase)}
             </h3>
@@ -285,7 +285,7 @@ const renderParagraphs = (text: string): ReactNode[] => {
         return (
           <ul
             key={keyBase}
-            className="list-disc marker:text-primary pl-6 space-y-2 text-slate-600 dark:text-slate-300 text-sm font-medium leading-relaxed"
+            className="list-disc marker:text-primary pl-6 space-y-2 text-slate-600 text-sm font-medium leading-relaxed"
           >
             {lines.map((line, lineIndex) => (
               <li key={`${keyBase}-li${lineIndex}`}>
@@ -306,7 +306,7 @@ const renderParagraphs = (text: string): ReactNode[] => {
         return (
           <ol
             key={keyBase}
-            className="list-decimal marker:text-primary pl-6 space-y-2 text-slate-600 dark:text-slate-300 text-sm font-medium leading-relaxed"
+            className="list-decimal marker:text-primary pl-6 space-y-2 text-slate-600 text-sm font-medium leading-relaxed"
           >
             {lines.map((line, lineIndex) => (
               <li key={`${keyBase}-li${lineIndex}`}>
@@ -327,7 +327,7 @@ const renderParagraphs = (text: string): ReactNode[] => {
         return (
           <blockquote
             key={keyBase}
-            className="border-l-4 border-primary/40 bg-primary/5 pl-4 pr-3 py-2 text-slate-600 dark:text-slate-300 text-sm font-medium italic leading-relaxed"
+            className="border-l-4 border-primary/40 bg-primary/5 pl-4 pr-3 py-2 text-slate-600 text-sm font-medium italic leading-relaxed"
           >
             {renderInlineLines(
               lines.map((line) => line.replace(/^\s*>\s?/, '')),
@@ -345,7 +345,7 @@ const renderParagraphs = (text: string): ReactNode[] => {
         return (
           <pre
             key={keyBase}
-            className="bg-slate-900 dark:bg-slate-800 text-slate-100 p-4 overflow-x-auto text-[13px] font-mono leading-relaxed"
+            className="bg-slate-900 text-slate-100 p-4 overflow-x-auto text-[13px] font-mono leading-relaxed"
           >
             <code>{lines.slice(1, -1).join('\n')}</code>
           </pre>
@@ -417,13 +417,13 @@ const DecretoCreacion = () => {
 
       <div className="p-6 md:p-10 max-w-5xl mx-auto w-full">
         {loadState === 'loading' && (
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
+          <div className="bg-white border border-slate-200 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
             <div className="inline-flex items-center justify-center w-20 h-20 bg-primary/10 mb-8">
               <span className="material-symbols-outlined text-primary text-5xl animate-spin">
                 progress_activity
               </span>
             </div>
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tighter mb-3">
+            <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter mb-3">
               Cargando decreto
             </h2>
             <p className="text-slate-500 text-sm font-medium leading-relaxed mb-8">
@@ -436,11 +436,11 @@ const DecretoCreacion = () => {
         )}
 
         {loadState === 'error' && (
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-red-50 dark:bg-red-950 mb-8">
+          <div className="bg-white border border-slate-200 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-red-50 mb-8">
               <span className="material-symbols-outlined text-red-600 text-5xl">error</span>
             </div>
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tighter mb-3">
+            <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter mb-3">
               No se pudo cargar la información
             </h2>
             <p className="text-slate-500 text-sm font-medium leading-relaxed mb-8">{errorMessage}</p>
@@ -455,11 +455,11 @@ const DecretoCreacion = () => {
         )}
 
         {loadState === 'ready' && !decreto && (
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
+          <div className="bg-white border border-slate-200 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
             <div className="inline-flex items-center justify-center w-20 h-20 bg-primary/10 mb-8">
               <span className="material-symbols-outlined text-primary text-5xl">description</span>
             </div>
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tighter mb-3">
+            <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter mb-3">
               Documento no disponible
             </h2>
             <p className="text-slate-500 text-sm font-medium leading-relaxed mb-8">
@@ -472,8 +472,8 @@ const DecretoCreacion = () => {
         )}
 
         {loadState === 'ready' && decreto && (
-          <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm geometric-accent">
-            <div className="border-b border-slate-200 dark:border-slate-700 p-6 md:p-10">
+          <article className="bg-white border border-slate-200 shadow-sm geometric-accent">
+            <div className="border-b border-slate-200 p-6 md:p-10">
               <div className="flex flex-wrap gap-3">
                 {decreto.numeroDecreto && (
                   <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 text-primary text-[10px] font-black uppercase tracking-[0.2em]">
@@ -498,11 +498,11 @@ const DecretoCreacion = () => {
 
             <div className="p-6 md:p-10 space-y-10">
               {showImage && (
-                <figure className="border border-slate-200 dark:border-slate-700">
+                <figure className="border border-slate-200">
                   <img
                     src={imageUrl}
                     alt={decreto.imagen?.alternativeText || decreto.titulo}
-                    className="w-full h-auto object-contain bg-slate-50 dark:bg-slate-800"
+                    className="w-full h-auto object-contain bg-slate-50"
                   />
                 </figure>
               )}
@@ -518,7 +518,7 @@ const DecretoCreacion = () => {
               )}
 
               {showDownload && (
-                <div className="flex flex-col sm:flex-row sm:items-center gap-4 border border-slate-200 dark:border-slate-700 p-5">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4 border border-slate-200 p-5">
                   <span className="material-symbols-outlined p-2 bg-primary/10 text-primary text-3xl">
                     picture_as_pdf
                   </span>
@@ -526,7 +526,7 @@ const DecretoCreacion = () => {
                     <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">
                       Documento adjunto
                     </p>
-                    <p className="text-slate-600 dark:text-slate-300 text-sm font-medium">
+                    <p className="text-slate-600 text-sm font-medium">
                       {decreto.imagen?.alternativeText || 'Descargue la imagen del decreto de creación.'}
                     </p>
                   </div>

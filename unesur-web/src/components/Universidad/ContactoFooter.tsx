@@ -32,7 +32,7 @@ const ContactItem = ({ icon, brand, label, children }: ContactItemProps) => (
     )}
     <div>
       <p className={`${LABEL_CLASSES} mb-1`}>{label}</p>
-      <div className="text-slate-600 dark:text-slate-300 text-sm md:text-base font-medium leading-relaxed">
+      <div className="text-slate-600 text-sm md:text-base font-medium leading-relaxed">
         {children}
       </div>
     </div>
@@ -83,7 +83,7 @@ const ContactoFooter = () => {
   const socials = contacto ? socialLinks.filter((social) => Boolean(social.value)) : [];
 
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+    <footer className="border-t border-slate-200 bg-white">
       <div className="p-6 md:p-10 max-w-5xl mx-auto w-full">
         <SectionHeading icon="call">Contacto</SectionHeading>
 

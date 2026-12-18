@@ -65,13 +65,13 @@ const ResenaDetalle = () => {
 
       <div className="p-6 md:p-10 max-w-5xl mx-auto w-full">
         {loadState === 'loading' && (
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
+          <div className="bg-white border border-slate-200 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
             <div className="inline-flex items-center justify-center w-20 h-20 bg-primary/10 mb-8">
               <span className="material-symbols-outlined text-primary text-5xl animate-spin">
                 progress_activity
               </span>
             </div>
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tighter mb-3">
+            <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter mb-3">
               Cargando reseña
             </h2>
             <p className="text-slate-500 text-sm font-medium leading-relaxed mb-8">
@@ -84,11 +84,11 @@ const ResenaDetalle = () => {
         )}
 
         {loadState === 'error' && (
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-red-50 dark:bg-red-950 mb-8">
+          <div className="bg-white border border-slate-200 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-red-50 mb-8">
               <span className="material-symbols-outlined text-red-600 text-5xl">error</span>
             </div>
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tighter mb-3">
+            <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter mb-3">
               No se pudo cargar la información
             </h2>
             <p className="text-slate-500 text-sm font-medium leading-relaxed mb-8">{errorMessage}</p>
@@ -102,7 +102,7 @@ const ResenaDetalle = () => {
               </button>
               <Link
                 to="/universidad/resena-historica"
-                className="px-8 py-4 border-2 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-black uppercase text-xs tracking-[0.2em] hover:border-primary hover:text-primary transition-all text-center"
+                className="px-8 py-4 border-2 border-slate-200 text-slate-600 font-black uppercase text-xs tracking-[0.2em] hover:border-primary hover:text-primary transition-all text-center"
               >
                 Volver
               </Link>
@@ -111,11 +111,11 @@ const ResenaDetalle = () => {
         )}
 
         {loadState === 'ready' && !entry && (
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
+          <div className="bg-white border border-slate-200 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
             <div className="inline-flex items-center justify-center w-20 h-20 bg-primary/10 mb-8">
               <span className="material-symbols-outlined text-primary text-5xl">history_edu</span>
             </div>
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tighter mb-3">
+            <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter mb-3">
               Reseña no encontrada
             </h2>
             <p className="text-slate-500 text-sm font-medium leading-relaxed mb-8">
@@ -140,13 +140,13 @@ const ResenaDetalle = () => {
               Volver a la reseña histórica
             </Link>
 
-            <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm geometric-accent overflow-hidden">
+            <article className="bg-white border border-slate-200 shadow-sm geometric-accent overflow-hidden">
               {showImage && (
-                <figure className="border-b border-slate-200 dark:border-slate-700">
+                <figure className="border-b border-slate-200">
                   <img
                     src={imageUrl}
                     alt={entry.imagen?.alternativeText || entry.titulo}
-                    className="w-full h-auto object-contain bg-slate-50 dark:bg-slate-800"
+                    className="w-full h-auto object-contain bg-slate-50"
                   />
                 </figure>
               )}
@@ -161,7 +161,7 @@ const ResenaDetalle = () => {
                 </div>
 
                 {showDownload && (
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-4 border border-slate-200 dark:border-slate-700 p-5 mt-8">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-4 border border-slate-200 p-5 mt-8">
                     <span className="material-symbols-outlined p-2 bg-primary/10 text-primary text-3xl">
                       picture_as_pdf
                     </span>
@@ -169,7 +169,7 @@ const ResenaDetalle = () => {
                       <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">
                         Documento adjunto
                       </p>
-                      <p className="text-slate-600 dark:text-slate-300 text-sm font-medium">
+                      <p className="text-slate-600 text-sm font-medium">
                         {entry.imagen?.alternativeText || 'Descargue la imagen de esta reseña.'}
                       </p>
                     </div>

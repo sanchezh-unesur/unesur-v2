@@ -23,7 +23,7 @@ const AutoridadCard = ({ authority }: AutoridadCardProps) => {
   const biography = getBiographyPreview(authority.biografia);
 
   return (
-    <article className="bg-white dark:bg-slate-900 p-8 border border-slate-200 dark:border-slate-700 shadow-sm geometric-accent flex flex-col">
+    <article className="bg-white p-8 border border-slate-200 shadow-sm geometric-accent flex flex-col">
       <div className="flex items-start gap-5 mb-6">
         {photoUrl ? (
           <img
@@ -41,14 +41,14 @@ const AutoridadCard = ({ authority }: AutoridadCardProps) => {
           </div>
         )}
         <div className="min-w-0">
-          <h3 className="text-lg font-black text-slate-900 dark:text-white uppercase tracking-tight leading-tight">
+          <h3 className="text-lg font-black text-slate-900 uppercase tracking-tight leading-tight">
             {fullName}
           </h3>
           <span className="inline-block mt-2 px-3 py-1 bg-primary/10 text-primary text-[10px] font-black uppercase tracking-[0.2em]">
             {authority.cargo}
           </span>
           {authority.dependencia && (
-            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+            <p className="mt-2 text-xs text-slate-500 font-medium leading-relaxed">
               {authority.dependencia}
             </p>
           )}
@@ -56,12 +56,12 @@ const AutoridadCard = ({ authority }: AutoridadCardProps) => {
       </div>
 
       {biography && (
-        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium mb-6 line-clamp-4">
+        <p className="text-sm text-slate-600 leading-relaxed font-medium mb-6 line-clamp-4">
           {biography}
         </p>
       )}
 
-      <dl className="mt-auto space-y-3 border-t border-slate-100 dark:border-slate-700 pt-5">
+      <dl className="mt-auto space-y-3 border-t border-slate-100 pt-5">
         {authority.email && (
           <div className="flex items-center gap-3">
             <span className="material-symbols-outlined p-2 bg-primary/10 text-primary text-sm">
@@ -71,7 +71,7 @@ const AutoridadCard = ({ authority }: AutoridadCardProps) => {
               <dt className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
                 Correo electrónico
               </dt>
-              <dd className="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">
+              <dd className="text-xs font-bold text-slate-700 truncate">
                 {authority.email}
               </dd>
             </div>
@@ -86,7 +86,7 @@ const AutoridadCard = ({ authority }: AutoridadCardProps) => {
               <dt className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
                 Teléfono
               </dt>
-              <dd className="text-xs font-bold text-slate-700 dark:text-slate-200">
+              <dd className="text-xs font-bold text-slate-700">
                 {authority.telefono}
               </dd>
             </div>
@@ -101,7 +101,7 @@ const AutoridadCard = ({ authority }: AutoridadCardProps) => {
               <dt className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
                 Designación segun Gaceta oficial
               </dt>
-              <dd className="text-xs font-bold text-slate-700 dark:text-slate-200">
+              <dd className="text-xs font-bold text-slate-700">
                 N° {authority.cargoGaceta}
               </dd>
             </div>
@@ -116,7 +116,7 @@ const AutoridadCard = ({ authority }: AutoridadCardProps) => {
               <dt className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
                 De fecha
               </dt>
-              <dd className="text-xs font-bold text-slate-700 dark:text-slate-200">
+              <dd className="text-xs font-bold text-slate-700">
                 {authority.fechaInicio || '—'}
                 {authority.fechaFin ? ` — ${authority.fechaFin}` : ''}
               </dd>

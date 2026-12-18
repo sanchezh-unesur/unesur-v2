@@ -12,10 +12,10 @@ interface StateCardProps {
 }
 
 const StateCard = ({ tone, icon, title, description, badge, onRetry }: StateCardProps) => (
-  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
+  <div className="bg-white border border-slate-200 shadow-sm geometric-accent max-w-lg w-full p-12 text-center mx-auto">
     <div
       className={`inline-flex items-center justify-center w-20 h-20 mb-8 ${
-        tone === 'error' ? 'bg-red-50 dark:bg-red-950' : 'bg-primary/10'
+        tone === 'error' ? 'bg-red-50' : 'bg-primary/10'
       }`}
     >
       <span
@@ -27,10 +27,10 @@ const StateCard = ({ tone, icon, title, description, badge, onRetry }: StateCard
         {icon}
       </span>
     </div>
-    <h3 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tighter mb-3">
+    <h3 className="text-2xl font-black text-slate-900 uppercase tracking-tighter mb-3">
       {title}
     </h3>
-    <p className="text-slate-500 dark:text-slate-400 text-sm font-medium leading-relaxed mb-8">
+    <p className="text-slate-500 text-sm font-medium leading-relaxed mb-8">
       {description}
     </p>
     {tone === 'error' && onRetry ? (

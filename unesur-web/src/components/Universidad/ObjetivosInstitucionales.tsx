@@ -23,7 +23,7 @@ const ObjetivosInstitucionales = () => (
           >
             {String(index + 1).padStart(2, '0')}
           </span>
-          <p className="text-slate-600 dark:text-slate-300 text-sm md:text-base font-medium leading-relaxed pt-1">
+          <p className="text-slate-600 text-sm md:text-base font-medium leading-relaxed pt-1">
             {objetivo}
           </p>
         </li>

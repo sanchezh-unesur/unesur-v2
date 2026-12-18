@@ -91,13 +91,13 @@ const Sedes = () => {
                 {group.items.map((sede) => (
                   <li
                     key={sede.id || sede.nombre}
-                    className="border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-4"
+                    className="border border-slate-200 bg-slate-50 p-4"
                   >
-                    <p className="text-sm md:text-base font-bold text-slate-900 dark:text-white">
+                    <p className="text-sm md:text-base font-bold text-slate-900">
                       {sede.nombre}
                     </p>
                     {sede.ubicacion && (
-                      <p className="text-slate-600 dark:text-slate-300 text-sm font-medium mt-1">
+                      <p className="text-slate-600 text-sm font-medium mt-1">
                         {sede.ubicacion}
                       </p>
                     )}
