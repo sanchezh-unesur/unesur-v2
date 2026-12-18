@@ -20,14 +20,14 @@ Runner: `npm test` + `npx tsc --noEmit` + `npm run lint` + `npm run build` en `u
 
 ## Tasks
 
-- [x] T1 — Fase 1: Universidad (`ContactoFooter`, `Sedes`). Specs: S1, S3, S4, S5. Hook: `useContactoFooter.ts`, `useSedes.ts`; tests actualizados para leer hooks.
-- [x] T2 — Fase 2: Autoridades y Reseña Histórica (`Autoridades`, `AutoridadCard`, `ResenaHistorica` + `ResenaTimelineCard`, `ResenaDetalle`). Specs: S1, S3, S4, S5. Hooks: `useAutoridades.ts`, `useAutoridadCard.ts`, `useResenaHistorica.ts`, `useResenaTimelineCard.ts`, `useResenaDetalle.ts`.
-- [x] T3 — Fase 3: DecretoCreación (`useDecretoCreacion` + renderer `decretoContenido.tsx`). Specs: S1, S3, S4, S5. Renderer extraído a `decretoContenido.tsx` (`renderDecretoContenido`).
-- [x] T4 — Fase 4: Libros (`LibrosPage`, `LibrosFilterProvider`, `BookCard`, `BookMetaInfo`, `BookRating`, `LibrosSortBar`, `LibrosToolbar`, `PaginationControls`). Specs: S1, S3, S4, S5. Hooks: `useLibrosPage.ts`, `useLibrosFilterProvider.ts`, `useBookCard.ts`, `useBookMetaInfo.ts`, `useBookRating.ts`, `useLibrosSortBar.ts`, `useLibrosToolbar.ts`, `usePaginationControls.ts`.
-- [x] T5 — Fase 5: Oferta Académica y Postgrado (`OfertaAcademicaPage`, `CareerCard`, `CareerSearch`, `OfertaPostGrado`, `OfertaAcademica`, `OfertaAcademicaItem`, `NoConducente`, `CreacionIntelectual`, `ProgramaDetalle`). Specs: S1, S3, S4, S5. Hooks: `useOfertaAcademicaPage.ts`, `useCareerCard.ts`, `useCareerSearch.ts`, `useOfertaPostGrado.ts`, `useOfertaAcademica.ts`, `useOfertaAcademicaItem.ts`, `useNoConducente.ts`, `useCreacionIntelectual.ts`, `useProgramaDetalle.ts`.
-- [x] T6 — Fase 6: Layout y navegación (`Index`, `Sidebar`, `NavigationDrawer`). Specs: S1, S3, S4, S5. Hooks: `useIndex.ts`, `useSidebar.ts`, `navigation/useNavigationDrawer.ts`.
-- [ ] T7 — Fase 7: Datos estáticos restantes (`UniversidadLanding`, `MisionYVision`, `ObjetivosInstitucionales`, `Simbolos`, `ImportanciaSurDelLago`, `Extension`). Specs: S1, S2, S3, S4, S5.
-- [ ] T8 — Verificación final y cierre de la feature. Specs: S1–S6.
+- [x] T1 — Fase 1: Universidad (`ContactoFooter`, `Sedes`). Specs: S1, S3, S4, S5. Hook: `useContactoFooter.ts`, `useSedes.ts`; tests actualizados para leer hooks. Commit: `6cbc8c0`.
+- [x] T2 — Fase 2: Autoridades y Reseña Histórica (`Autoridades`, `AutoridadCard`, `ResenaHistorica` + `ResenaTimelineCard`, `ResenaDetalle`). Specs: S1, S3, S4, S5. Hooks: `useAutoridades.ts`, `useAutoridadCard.ts`, `useResenaHistorica.ts`, `useResenaTimelineCard.ts`, `useResenaDetalle.ts`. Commit: `11c1a6d`.
+- [x] T3 — Fase 3: DecretoCreación (`useDecretoCreacion` + renderer `decretoContenido.tsx`). Specs: S1, S3, S4, S5. Renderer extraído a `decretoContenido.tsx` (`renderDecretoContenido`). Commit: `2dd135f`.
+- [x] T4 — Fase 4: Libros (`LibrosPage`, `LibrosFilterProvider`, `BookCard`, `BookMetaInfo`, `BookRating`, `LibrosSortBar`, `LibrosToolbar`, `PaginationControls`). Specs: S1, S3, S4, S5. Hooks: `useLibrosPage.ts`, `useLibrosFilterProvider.ts`, `useBookCard.ts`, `useBookMetaInfo.ts`, `useBookRating.ts`, `useLibrosSortBar.ts`, `useLibrosToolbar.ts`, `usePaginationControls.ts`. Commit: `5caeccd`.
+- [x] T5 — Fase 5: Oferta Académica y Postgrado (`OfertaAcademicaPage`, `CareerCard`, `CareerSearch`, `OfertaPostGrado`, `OfertaAcademica`, `OfertaAcademicaItem`, `NoConducente`, `CreacionIntelectual`, `ProgramaDetalle`). Specs: S1, S3, S4, S5. Hooks: `useOfertaAcademicaPage.ts`, `useCareerCard.ts`, `useCareerSearch.ts`, `useOfertaPostGrado.ts`, `useOfertaAcademica.ts`, `useOfertaAcademicaItem.ts`, `useNoConducente.ts`, `useCreacionIntelectual.ts`, `useProgramaDetalle.ts`. Commit: `a1cf6b8`.
+- [x] T6 — Fase 6: Layout y navegación (`Index`, `Sidebar`, `NavigationDrawer`). Specs: S1, S3, S4, S5. Hooks: `useIndex.ts`, `useSidebar.ts`, `navigation/useNavigationDrawer.ts`. Commit: `d78c716`.
+- [x] T7 — Fase 7: Datos estáticos restantes (`UniversidadLanding`, `MisionYVision`, `ObjetivosInstitucionales`, `Simbolos`, `ImportanciaSurDelLago`, `Extension`). Specs: S1, S2, S3, S4, S5. Hooks: `useUniversidadLanding.ts`, `useMisionYVision.ts`, `useObjetivosInstitucionales.ts`, `useSimbolos.ts`, `useImportanciaSurDelLago.ts`, `useExtension.ts`; test de assets actualizado a `useSimbolos.ts`.
+- [x] T8 — Verificación final y cierre de la feature. Specs: S1–S6.
 
 ## Log
 
@@ -46,3 +46,7 @@ L6 (fase 4) — Libros: 8 hooks (`useLibrosPage`, `useLibrosFilterProvider`, `us
 L7 (fase 5) — Oferta Académica y Postgrado: 9 hooks; datos de carreras/programas movidos a los hooks. Verificación: `npm test` 9/9, `tsc` 0, `lint` 0, `build` 0.
 
 L8 (fase 6) — Layout y navegación: `Index`/`Sidebar`/`NavigationDrawer` extraídos a `useIndex.ts`, `useSidebar.ts`, `navigation/useNavigationDrawer.ts` (efectos de foco/escape/overflow y estado del drawer incluidos). Verificación: `npm test` 9/9, `tsc` 0, `lint` 0, `build` 0.
+
+L9 (fase 7) — Contenido/datos estáticos de Universidad y Extensión movidos a 6 hooks (`useUniversidadLanding`, `useMisionYVision`, `useObjetivosInstitucionales`, `useSimbolos`, `useImportanciaSurDelLago`, `useExtension`); test de asset del logo actualizado a `useSimbolos.ts`; se verificó que los 68 strings de `Extension.tsx` originales siguen presentes (solo se agregó el import del hook). Verificación: `npm test` 9/9, `tsc` 0, `lint` 0, `build` 0.
+
+L10 (cierre) — Auditoría: ningún `.tsx` de componentes contiene `useState/useEffect/useRef/useMemo/useCallback/useParams/useLocation/useReducer` (solo el módulo de contexto mantiene `useContext` de su hook consumidor); los únicos `const MAYÚSCULA` restantes en `.tsx` son clases visuales de los renderers (`PARAGRAPH_CLASSES`) y `PATHS` del SVG de `SocialIcon`. 34 hooks hermanos `use*.ts` creados y verificados por fase; 7 commits de trabajo en la branch. Quedan puros y sin hook los presentacionales de S2 y los renderers `resenaContenido.tsx`/`decretoContenido.tsx`.

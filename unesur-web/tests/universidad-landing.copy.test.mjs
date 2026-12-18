@@ -101,7 +101,7 @@ test('landing fetches only through the two data-layer blocks', () => {
   assert.ok(sources['useContactoFooter.ts'].includes('getContacto'));
   assert.ok(sources['UniversidadLanding.tsx'].includes('/universidad/resena-historica'));
   // Any asset filename is fine; it just has to come from the assets folder.
-  assert.match(sources['Simbolos.tsx'], /from '\.\.\/\.\.\/assets\/logo\.[a-z]+'/);
+  assert.match(sources['useSimbolos.ts'], /from '\.\.\/\.\.\/assets\/logo\.[a-z]+'/);
 });
 
 test('static sections never depend on the network', () => {
