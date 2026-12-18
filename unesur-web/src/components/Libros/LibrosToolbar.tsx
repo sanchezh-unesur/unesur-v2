@@ -1,3 +1,5 @@
+import { useLibrosToolbar } from './useLibrosToolbar';
+
 interface LibrosToolbarProps {
   search: string;
   onSearchChange: (value: string) => void;
@@ -34,7 +36,17 @@ const IconButton = ({
   </button>
 );
 
-const LibrosToolbar = ({ search, onSearchChange, onClearSearch, totalResults, onNavigateUp }: LibrosToolbarProps) => {
+const LibrosToolbar = (props: LibrosToolbarProps) => {
+  const {
+    overviewActive,
+    searchActive,
+    resultsLabel,
+    handleClearSearch,
+    focusSearchInput,
+    handleSearchChange,
+    handleNavigateUp,
+  } = useLibrosToolbar(props);
+
   return (
     <section aria-label="Acciones de listado" className="bg-white border border-slate-200 p-4 md:p-6">
       <div className="flex flex-col gap-4">
@@ -43,24 +55,21 @@ const LibrosToolbar = ({ search, onSearchChange, onClearSearch, totalResults, on
             <IconButton
               label="Visión general"
               icon="view_module"
-              onClick={onClearSearch}
-              active={!search}
+              onClick={handleClearSearch}
+              active={overviewActive}
             />
             <IconButton
               label="Buscar"
               icon="search"
-              onClick={() => {
-                const el = document.getElementById('libros-search-input');
-                el?.focus();
-              }}
-              active={!!search}
+              onClick={focusSearchInput}
+              active={searchActive}
             />
-            {onNavigateUp && (
-              <IconButton label="Subir nivel" icon="arrow_upward" onClick={onNavigateUp} />
+            {handleNavigateUp && (
+              <IconButton label="Subir nivel" icon="arrow_upward" onClick={handleNavigateUp} />
             )}
           </div>
           <p className="text-[10px] text-slate-500 font-black uppercase tracking-[0.2em]">
-            {totalResults} {totalResults === 1 ? 'documento' : 'documentos'}
+            {resultsLabel}
           </p>
         </div>
 
@@ -71,8 +80,8 @@ const LibrosToolbar = ({ search, onSearchChange, onClearSearch, totalResults, on
           <input
             id="libros-search-input"
             type="text"
-            value={search}
-            onChange={(e) => onSearchChange(e.target.value)}
+            value={props.search}
+            onChange={handleSearchChange}
             placeholder="Buscar por título, autor o categoría..."
             className="w-full pl-12 pr-4 py-3 bg-slate-100 border-2 border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/40 outline-none transition-all"
           />

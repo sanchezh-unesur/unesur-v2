@@ -1,32 +1,15 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
-import { BookCategory } from './types';
-import { SAMPLE_CATEGORIES } from './sampleData';
-
-interface LibrosFilterContextValue {
-  categories: BookCategory[];
-  selectedCategoryId: string;
-  selectCategory: (id: string) => void;
-}
+import { createContext, useContext, type ReactNode } from 'react';
+import { useLibrosFilterProvider, type LibrosFilterContextValue } from './useLibrosFilterProvider';
 
 const LibrosFilterContext = createContext<LibrosFilterContextValue | null>(null);
 
 interface LibrosFilterProviderProps {
   children: ReactNode;
-  categories?: BookCategory[];
+  categories?: LibrosFilterContextValue['categories'];
 }
 
-export function LibrosFilterProvider({ children, categories = SAMPLE_CATEGORIES }: LibrosFilterProviderProps) {
-  const [selectedCategoryId, setSelectedCategoryId] = useState<string>('libros');
-
-  const selectCategory = useCallback((id: string) => {
-    setSelectedCategoryId(id);
-  }, []);
-
-  const value = useMemo(
-    () => ({ categories, selectedCategoryId, selectCategory }),
-    [categories, selectedCategoryId, selectCategory]
-  );
-
+export function LibrosFilterProvider({ children, categories }: LibrosFilterProviderProps) {
+  const value = useLibrosFilterProvider(categories);
   return <LibrosFilterContext.Provider value={value}>{children}</LibrosFilterContext.Provider>;
 }
 

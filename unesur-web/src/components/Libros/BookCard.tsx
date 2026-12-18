@@ -1,21 +1,16 @@
-import { Book } from './types';
+import type { Book } from './types';
 import BookMetaInfo from './BookMetaInfo';
 import BookRating from './BookRating';
 import HotBadge from './HotBadge';
+import { useBookCard } from './useBookCard';
 
 interface BookCardProps {
   book: Book;
   onViewDetails: (book: Book) => void;
 }
 
-const fileTypeIcons: Record<Book['fileType'], string> = {
-  pdf: 'picture_as_pdf',
-  doc: 'description',
-  epub: 'menu_book',
-};
-
 const BookCard = ({ book, onViewDetails }: BookCardProps) => {
-  const icon = fileTypeIcons[book.fileType] ?? 'description';
+  const { icon, fileTypeLabel, authorsLabel } = useBookCard(book);
 
   return (
     <article className="bg-white border border-slate-200 relative group overflow-hidden hover:border-primary/50 transition-colors">
@@ -28,7 +23,7 @@ const BookCard = ({ book, onViewDetails }: BookCardProps) => {
               {icon}
             </span>
             <span className="text-[9px] font-black uppercase tracking-widest mt-1">
-              {book.fileType.toUpperCase()}
+              {fileTypeLabel}
             </span>
           </div>
         </div>
@@ -42,7 +37,7 @@ const BookCard = ({ book, onViewDetails }: BookCardProps) => {
           </div>
           {book.authors && book.authors.length > 0 && (
             <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3">
-              Por: {book.authors.join(', ')}
+              Por: {authorsLabel}
             </p>
           )}
           <div className="mb-4">

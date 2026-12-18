@@ -1,23 +1,11 @@
+import { usePaginationControls } from './usePaginationControls';
+
 interface PaginationControlsProps {
   currentPage: number;
   totalPages: number;
   onChange: (page: number) => void;
   className?: string;
 }
-
-const getPageNumbers = (current: number, total: number): (number | 'ellipsis')[] => {
-  if (total <= 7) {
-    return Array.from({ length: total }, (_, i) => i + 1);
-  }
-  const pages: (number | 'ellipsis')[] = [1];
-  const start = Math.max(2, current - 1);
-  const end = Math.min(total - 1, current + 1);
-  if (start > 2) pages.push('ellipsis');
-  for (let i = start; i <= end; i++) pages.push(i);
-  if (end < total - 1) pages.push('ellipsis');
-  pages.push(total);
-  return pages;
-};
 
 const PageButton = ({
   disabled,
@@ -54,25 +42,32 @@ const PageButton = ({
   );
 };
 
-const PaginationControls = ({ currentPage, totalPages, onChange, className = '' }: PaginationControlsProps) => {
-  if (totalPages <= 1) return null;
+const PaginationControls = (props: PaginationControlsProps) => {
+  const {
+    pages,
+    isFirst,
+    isLast,
+    goToFirst,
+    goToPrevious,
+    goToNext,
+    goToLast,
+    goToPage,
+  } = usePaginationControls(props);
 
-  const pages = getPageNumbers(currentPage, totalPages);
-  const isFirst = currentPage === 1;
-  const isLast = currentPage === totalPages;
+  if (props.totalPages <= 1) return null;
 
   return (
-    <nav aria-label="Paginación" className={`flex flex-wrap items-center gap-2 ${className}`}>
+    <nav aria-label="Paginación" className={`flex flex-wrap items-center gap-2 ${props.className ?? ''}`}>
       <PageButton
         disabled={isFirst}
-        onClick={() => onChange(1)}
+        onClick={goToFirst}
         ariaLabel="Primera página"
       >
         <span className="material-symbols-outlined text-base">first_page</span>
       </PageButton>
       <PageButton
         disabled={isFirst}
-        onClick={() => onChange(currentPage - 1)}
+        onClick={goToPrevious}
         ariaLabel="Página anterior"
       >
         <span className="material-symbols-outlined text-base">chevron_left</span>
@@ -89,8 +84,8 @@ const PaginationControls = ({ currentPage, totalPages, onChange, className = '' 
         ) : (
           <PageButton
             key={p}
-            active={p === currentPage}
-            onClick={() => onChange(p)}
+            active={p === props.currentPage}
+            onClick={() => goToPage(p)}
             ariaLabel={`Ir a página ${p}`}
           >
             {p}
@@ -99,14 +94,14 @@ const PaginationControls = ({ currentPage, totalPages, onChange, className = '' 
       )}
       <PageButton
         disabled={isLast}
-        onClick={() => onChange(currentPage + 1)}
+        onClick={goToNext}
         ariaLabel="Página siguiente"
       >
         <span className="material-symbols-outlined text-base">chevron_right</span>
       </PageButton>
       <PageButton
         disabled={isLast}
-        onClick={() => onChange(totalPages)}
+        onClick={goToLast}
         ariaLabel="Última página"
       >
         <span className="material-symbols-outlined text-base">last_page</span>

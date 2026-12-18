@@ -1,4 +1,3 @@
-import { useEffect, useMemo, useState } from 'react';
 import BookCard from './BookCard';
 import BookDetailModal from './BookDetailModal';
 import EmptyState from './EmptyState';
@@ -6,106 +5,31 @@ import LibrosHeader from './LibrosHeader';
 import LibrosSortBar from './LibrosSortBar';
 import LibrosToolbar from './LibrosToolbar';
 import PaginationControls from './PaginationControls';
-import { useLibrosFilter } from './librosFilterContext';
-import { SAMPLE_BOOKS } from './sampleData';
-import { Book, BookCategory, SortKey } from './types';
+import { useLibrosPage, type LibrosPageProps } from './useLibrosPage';
 
-const ITEMS_PER_PAGE = 20;
-
-interface LibrosPageProps {
-  books?: Book[];
-  itemsPerPage?: number;
-}
-
-const findCategoryName = (categories: BookCategory[], id: string): string | undefined => {
-  for (const c of categories) {
-    if (c.id === id) return c.name;
-    if (c.children) {
-      const found = findCategoryName(c.children, id);
-      if (found) return found;
-    }
-  }
-  return undefined;
-};
-
-const isCategoryMatch = (bookCategoryId: string, selectedId: string): boolean => {
-  if (selectedId === 'all') return true;
-  if (selectedId === 'libros') return bookCategoryId === 'libros';
-  if (selectedId === 'descargas') {
-    return ['nuevo-ingreso', 'graduandos', 'pasantia', 'equivalencias', 'trabajo-grado'].includes(bookCategoryId);
-  }
-  if (selectedId === 'direccion-academica') {
-    return ['libros', 'talento-humano'].includes(bookCategoryId);
-  }
-  if (selectedId === 'postgrado') {
-    return ['tesis'].includes(bookCategoryId);
-  }
-  return bookCategoryId === selectedId;
-};
-
-const LibrosPage = ({
-  books: externalBooks,
-  itemsPerPage = ITEMS_PER_PAGE,
-}: LibrosPageProps) => {
-  const [search, setSearch] = useState('');
-  const [sortKey, setSortKey] = useState<SortKey>('default');
-  const [currentPage, setCurrentPage] = useState(1);
-  const [selectedBook, setSelectedBook] = useState<Book | null>(null);
-
-  const { categories, selectedCategoryId, selectCategory } = useLibrosFilter();
-
-  const books = externalBooks ?? SAMPLE_BOOKS;
-
-  useEffect(() => {
-    setCurrentPage(1);
-    setSearch('');
-  }, [selectedCategoryId]);
-
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return books.filter((b) => {
-      const matchesCategory = isCategoryMatch(b.categoryId, selectedCategoryId);
-      if (!matchesCategory) return false;
-      if (!q) return true;
-      const haystack = [
-        b.title,
-        b.description ?? '',
-        b.authors?.join(' ') ?? '',
-        b.isbn ?? '',
-      ]
-        .join(' ')
-        .toLowerCase();
-      return haystack.includes(q);
-    });
-  }, [books, search, selectedCategoryId]);
-
-  const sorted = useMemo(() => {
-    const arr = [...filtered];
-    switch (sortKey) {
-      case 'name':
-        return arr.sort((a, b) => a.title.localeCompare(b.title, 'es'));
-      case 'date':
-        return arr.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-      case 'hits':
-        return arr.sort((a, b) => b.downloads - a.downloads);
-      default:
-        return arr;
-    }
-  }, [filtered, sortKey]);
-
-  const totalPages = Math.max(1, Math.ceil(sorted.length / itemsPerPage));
-  const safePage = Math.min(currentPage, totalPages);
-  const paginated = useMemo(() => {
-    const start = (safePage - 1) * itemsPerPage;
-    return sorted.slice(start, start + itemsPerPage);
-  }, [sorted, safePage, itemsPerPage]);
-
-  const totalDownloads = useMemo(
-    () => books.reduce((acc, b) => acc + b.downloads, 0),
-    [books]
-  );
-
-  const selectedCategoryName = findCategoryName(categories, selectedCategoryId);
+const LibrosPage = ({ books, itemsPerPage }: LibrosPageProps) => {
+  const {
+    search,
+    sortKey,
+    setSortKey,
+    totalPages,
+    safePage,
+    paginated,
+    selectedBook,
+    selectedCategoryId,
+    selectedCategoryName,
+    selectedBookCategoryName,
+    categories,
+    selectCategory,
+    totalDownloads,
+    totalResults,
+    handleSearchChange,
+    handleClearSearch,
+    handleNavigateUp,
+    openBookDetails,
+    closeBookDetails,
+    changePage,
+  } = useLibrosPage({ books, itemsPerPage });
 
   return (
     <div className="flex-1 flex flex-col grid-pattern relative">
@@ -157,16 +81,10 @@ const LibrosPage = ({
 
           <LibrosToolbar
             search={search}
-            onSearchChange={(v) => {
-              setSearch(v);
-              setCurrentPage(1);
-            }}
-            onClearSearch={() => {
-              setSearch('');
-              setCurrentPage(1);
-            }}
-            totalResults={sorted.length}
-            onNavigateUp={selectedCategoryId === 'all' ? undefined : () => selectCategory('all')}
+            onSearchChange={handleSearchChange}
+            onClearSearch={handleClearSearch}
+            totalResults={totalResults}
+            onNavigateUp={handleNavigateUp}
           />
 
           <div className="flex flex-col gap-3">
@@ -189,7 +107,7 @@ const LibrosPage = ({
                 <BookCard
                   key={book.id}
                   book={book}
-                  onViewDetails={setSelectedBook}
+                  onViewDetails={openBookDetails}
                 />
               ))}
             </div>
@@ -201,7 +119,7 @@ const LibrosPage = ({
             />
           )}
 
-          {sorted.length > 0 && (
+          {totalResults > 0 && (
             <div className="flex flex-col items-center gap-3 pt-4">
               <p className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">
                 Página <span className="text-primary">{safePage}</span> de <span className="text-primary">{totalPages}</span>
@@ -209,7 +127,7 @@ const LibrosPage = ({
               <PaginationControls
                 currentPage={safePage}
                 totalPages={totalPages}
-                onChange={setCurrentPage}
+                onChange={changePage}
               />
             </div>
           )}
@@ -219,8 +137,8 @@ const LibrosPage = ({
       {selectedBook && (
         <BookDetailModal
           book={selectedBook}
-          categoryName={findCategoryName(categories, selectedBook.categoryId)}
-          onClose={() => setSelectedBook(null)}
+          categoryName={selectedBookCategoryName}
+          onClose={closeBookDetails}
         />
       )}
     </div>

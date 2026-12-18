@@ -1,3 +1,5 @@
+import { useBookRating } from './useBookRating';
+
 interface BookRatingProps {
   rating?: number;
   votes?: number;
@@ -5,14 +7,13 @@ interface BookRatingProps {
   className?: string;
 }
 
-const BookRating = ({ rating = 0, votes = 0, size = 'md', className = '' }: BookRatingProps) => {
-  const safeRating = Math.max(0, Math.min(5, Math.round(rating)));
-  const starSize = size === 'sm' ? 'text-base' : 'text-lg';
+const BookRating = ({ rating, votes, size, className = '' }: BookRatingProps) => {
+  const { safeRating, starSize, stars, votesLabel } = useBookRating({ rating, votes, size });
 
   return (
     <div className={`flex items-center gap-2 ${className}`}>
       <div className="flex items-center" role="img" aria-label={`${safeRating} de 5 estrellas`}>
-        {Array.from({ length: 5 }).map((_, i) => (
+        {stars.map((i) => (
           <span
             key={i}
             className={`material-symbols-outlined ${starSize} ${i < safeRating ? 'text-secondary' : 'text-slate-200'}`}
@@ -24,7 +25,7 @@ const BookRating = ({ rating = 0, votes = 0, size = 'md', className = '' }: Book
         ))}
       </div>
       <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">
-        ({votes} {votes === 1 ? 'voto' : 'votos'})
+        ({votesLabel})
       </span>
     </div>
   );
