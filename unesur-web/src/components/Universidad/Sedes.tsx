@@ -1,51 +1,11 @@
-import { useEffect, useState } from 'react';
-import { getSedes, type Sede, type SedeTipo } from '../../lib/strapi';
 import SectionHeading from './SectionHeading';
-import StateCard, { type LoadState } from './StateCard';
+import StateCard from './StateCard';
 import { LABEL_CLASSES, SECTION_CARD } from './sectionStyles';
-
-const SEDE_ORDER: ReadonlyArray<SedeTipo> = ['Sede principal', 'Núcleo', 'Sede'];
+import { useSedes } from './useSedes';
 
 // Sedes block: independent fetch/state so a failure never breaks the page.
-// Groups entries by `tipo` in the institutional order.
 const Sedes = () => {
-  const [sedes, setSedes] = useState<Sede[]>([]);
-  const [loadState, setLoadState] = useState<LoadState>('loading');
-  const [errorMessage, setErrorMessage] = useState('');
-  const [reloadToken, setReloadToken] = useState(0);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    const load = async () => {
-      setLoadState('loading');
-      try {
-        const data = await getSedes(controller.signal);
-        setSedes(data);
-        setLoadState('ready');
-      } catch (error) {
-        if (error instanceof DOMException && error.name === 'AbortError') return;
-        setErrorMessage(
-          error instanceof Error ? error.message : 'No se pudieron cargar las sedes.'
-        );
-        setLoadState('error');
-      }
-    };
-    void load();
-    return () => controller.abort();
-  }, [reloadToken]);
-
-  const retry = () => setReloadToken((token) => token + 1);
-
-  // Unknown `tipo` values (e.g. a value removed from the enum in the CMS) fall
-  // into a trailing group instead of silently vanishing from the page.
-  const unknown = sedes.filter((sede) => !SEDE_ORDER.includes(sede.tipo));
-  const groups = [
-    ...SEDE_ORDER.map((tipo) => ({
-      tipo,
-      items: sedes.filter((sede) => sede.tipo === tipo),
-    })),
-    ...(unknown.length > 0 ? [{ tipo: 'Otras sedes', items: unknown }] : []),
-  ].filter((group) => group.items.length > 0);
+  const { loadState, errorMessage, retry, groups } = useSedes();
 
   return (
     <section className={SECTION_CARD}>

@@ -1,13 +1,9 @@
-import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { getContacto, type Contacto as ContactoData } from '../../lib/strapi';
 import SectionHeading from './SectionHeading';
 import SocialIcon, { type SocialBrand } from './SocialIcon';
-import StateCard, { type LoadState } from './StateCard';
+import StateCard from './StateCard';
 import { LABEL_CLASSES } from './sectionStyles';
-
-// Only absolute http(s) values render as links; handles and plain text stay text.
-const isUrl = (value: string): boolean => /^https?:\/\/\S+$/i.test(value);
+import { useContactoFooter } from './useContactoFooter';
 
 interface ContactItemProps {
   icon?: string;
@@ -41,46 +37,8 @@ const ContactItem = ({ icon, brand, label, children }: ContactItemProps) => (
 
 // General contact footer: rendered at the end of the app's scrollable content
 // so it appears when the page ends and sits at the bottom on short pages.
-// Independent fetch/state. Handles render as plain text; only values that
-// already are absolute URLs render as links (no URL guessing).
 const ContactoFooter = () => {
-  const [contacto, setContacto] = useState<ContactoData | null>(null);
-  const [loadState, setLoadState] = useState<LoadState>('loading');
-  const [errorMessage, setErrorMessage] = useState('');
-  const [reloadToken, setReloadToken] = useState(0);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    const load = async () => {
-      setLoadState('loading');
-      try {
-        const data = await getContacto(controller.signal);
-        setContacto(data);
-        setLoadState('ready');
-      } catch (error) {
-        if (error instanceof DOMException && error.name === 'AbortError') return;
-        setErrorMessage(
-          error instanceof Error
-            ? error.message
-            : 'No se pudo cargar la información de contacto.'
-        );
-        setLoadState('error');
-      }
-    };
-    void load();
-    return () => controller.abort();
-  }, [reloadToken]);
-
-  const retry = () => setReloadToken((token) => token + 1);
-
-  // Typed literal first: contextual typing keeps `brand` as SocialBrand
-  // instead of widening it to string.
-  const socialLinks: ReadonlyArray<{ brand: SocialBrand; label: string; value?: string }> = [
-    { brand: 'instagram', label: 'Instagram', value: contacto?.instagram },
-    { brand: 'facebook', label: 'Facebook', value: contacto?.facebook },
-    { brand: 'youtube', label: 'YouTube', value: contacto?.youtube },
-  ];
-  const socials = contacto ? socialLinks.filter((social) => Boolean(social.value)) : [];
+  const { contacto, loadState, errorMessage, retry, socials } = useContactoFooter();
 
   return (
     <footer className="border-t border-slate-200 bg-white">
@@ -163,7 +121,7 @@ const ContactoFooter = () => {
                   brand={social.brand}
                   label={social.label}
                 >
-                  {social.value && isUrl(social.value) ? (
+                  {social.isLink ? (
                     <a
                       href={social.value}
                       target="_blank"

@@ -9,7 +9,9 @@ import { fileURLToPath } from 'node:url';
 const componentsDir = fileURLToPath(
   new URL('../src/components/Universidad/', import.meta.url)
 );
-const componentFiles = readdirSync(componentsDir).filter((name) => name.endsWith('.tsx'));
+const componentFiles = readdirSync(componentsDir).filter(
+  (name) => name.endsWith('.tsx') || name.endsWith('.ts')
+);
 const sources = Object.fromEntries(
   componentFiles.map((name) => [name, readFileSync(join(componentsDir, name), 'utf8')])
 );
@@ -95,8 +97,8 @@ test('contact is the general layout footer, not a landing section', () => {
 
 test('landing fetches only through the two data-layer blocks', () => {
   assert.ok(!/\bfetch\(/.test(src));
-  assert.ok(sources['Sedes.tsx'].includes('getSedes'));
-  assert.ok(sources['ContactoFooter.tsx'].includes('getContacto'));
+  assert.ok(sources['useSedes.ts'].includes('getSedes'));
+  assert.ok(sources['useContactoFooter.ts'].includes('getContacto'));
   assert.ok(sources['UniversidadLanding.tsx'].includes('/universidad/resena-historica'));
   // Any asset filename is fine; it just has to come from the assets folder.
   assert.match(sources['Simbolos.tsx'], /from '\.\.\/\.\.\/assets\/logo\.[a-z]+'/);
@@ -115,9 +117,10 @@ test('static sections never depend on the network', () => {
 // inline SVG. This pins that decision: no generic Material glyph for a network.
 test('social networks use their own monochrome mark', () => {
   const contact = sources['ContactoFooter.tsx'];
-  assert.ok(!/icon: '(public|groups|share)'/.test(contact));
+  const contactLogic = sources['useContactoFooter.ts'];
+  assert.ok(!/icon: '(public|groups|share)'/.test(contact + contactLogic));
   for (const brand of ['instagram', 'facebook', 'youtube']) {
-    assert.ok(contact.includes(`brand: '${brand}'`), brand);
+    assert.ok(contactLogic.includes(`brand: '${brand}'`), brand);
     assert.ok(socialIconSrc.includes(`${brand}:`), brand);
   }
   assert.ok(socialIconSrc.includes('fill="currentColor"'));
