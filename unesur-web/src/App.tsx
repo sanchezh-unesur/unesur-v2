@@ -8,6 +8,11 @@ import DecretoCreacion from './components/DecretoCreacion/DecretoCreacion'
 import ResenaHistorica from './components/ResenaHistorica/ResenaHistorica'
 import ResenaDetalle from './components/ResenaHistorica/ResenaDetalle'
 import UniversidadLanding from './components/Universidad/UniversidadLanding'
+import MisionYVisionPage from './components/Universidad/MisionYVisionPage'
+import ObjetivosInstitucionalesPage from './components/Universidad/ObjetivosInstitucionalesPage'
+import SimbolosPage from './components/Universidad/SimbolosPage'
+import ImportanciaSurDelLagoPage from './components/Universidad/ImportanciaSurDelLagoPage'
+import SedesPage from './components/Universidad/SedesPage'
 import CreacionIntelectual from './components/Postgrado/CreacionIntelectual'
 import OfertaAcademica from './components/Postgrado/OfertaAcademica'
 import NoConducente from './components/Postgrado/NoConducente'
@@ -28,6 +33,11 @@ const router = createBrowserRouter([
       { path: 'universidad/decreto-creacion', element: <DecretoCreacion /> },
       { path: 'universidad/resena-historica', element: <ResenaHistorica /> },
       { path: 'universidad/resena-historica/:slug', element: <ResenaDetalle /> },
+      { path: 'universidad/mision-vision', element: <MisionYVisionPage /> },
+      { path: 'universidad/objetivos-institucionales', element: <ObjetivosInstitucionalesPage /> },
+      { path: 'universidad/simbolos', element: <SimbolosPage /> },
+      { path: 'universidad/importancia-sur-del-lago', element: <ImportanciaSurDelLagoPage /> },
+      { path: 'universidad/sedes', element: <SedesPage /> },
       { path: 'investigacion/creacion-intelectual', element: <CreacionIntelectual /> },
       { path: 'postgrado/oferta-academica', element: <OfertaAcademica /> },
       { path: 'investigacion/curso-no-conducente', element: <NoConducente /> },

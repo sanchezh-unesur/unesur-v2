@@ -1,18 +1,28 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Pins the institutional copy that comes from Universidad.docx. If someone
 // rewrites, summarizes, or reorders it, this fails before it ships.
-const src = readFileSync(
-  fileURLToPath(new URL('../src/components/Universidad/UniversidadLanding.tsx', import.meta.url)),
-  'utf8'
+const componentsDir = fileURLToPath(
+  new URL('../src/components/Universidad/', import.meta.url)
 );
-const socialIconSrc = readFileSync(
-  fileURLToPath(new URL('../src/components/Universidad/SocialIcon.tsx', import.meta.url)),
-  'utf8'
+const componentFiles = readdirSync(componentsDir).filter((name) => name.endsWith('.tsx'));
+const sources = Object.fromEntries(
+  componentFiles.map((name) => [name, readFileSync(join(componentsDir, name), 'utf8')])
 );
+const src = componentFiles.map((name) => sources[name]).join('\n');
+const socialIconSrc = sources['SocialIcon.tsx'];
+
+const STATIC_COMPONENTS = [
+  'UniversidadLanding.tsx',
+  'MisionYVision.tsx',
+  'ObjetivosInstitucionales.tsx',
+  'Simbolos.tsx',
+  'ImportanciaSurDelLago.tsx',
+];
 
 const texts = [
   'La Universidad Nacional Experimental Sur del Lago «Jesús María Semprúm» (UNESUR) es una institución pública de educación universitaria creada para contribuir a la formación de profesionales y al desarrollo de la región Sur del Lago de Maracaibo. Su sede administrativa está en Santa Bárbara del Zulia, municipio Colón, estado Zulia.',
@@ -41,25 +51,61 @@ test('Bandera e himno omitted and no duplicated narrative', () => {
   assert.ok(!/1982|1\.761|36\.945|UNISUR|Decreto Presidencial/.test(src));
 });
 
+test('content lives in individual section components, not in the landing', () => {
+  for (const file of [
+    'MisionYVision.tsx',
+    'ObjetivosInstitucionales.tsx',
+    'Simbolos.tsx',
+    'ImportanciaSurDelLago.tsx',
+    'Sedes.tsx',
+    'ContactoFooter.tsx',
+  ]) {
+    assert.ok(componentFiles.includes(file), `missing component: ${file}`);
+  }
+  const landing = sources['UniversidadLanding.tsx'];
+  for (const name of [
+    'MisionYVision',
+    'ObjetivosInstitucionales',
+    'Simbolos',
+    'ImportanciaSurDelLago',
+    'Sedes',
+  ]) {
+    assert.ok(!landing.includes(`<${name} />`), `landing should not render <${name} />`);
+  }
+});
+
+test('contact is converted into the page-layout footer', () => {
+  assert.match(sources['ContactoFooter.tsx'], /<footer\b/);
+  const landing = sources['UniversidadLanding.tsx'];
+  const contentEnd = landing.search(/<\/div>\s*<ContactoFooter \/>/);
+  assert.ok(contentEnd > -1, 'footer should render after the content container');
+});
+
 test('landing fetches only through the two data-layer blocks', () => {
   assert.ok(!/\bfetch\(/.test(src));
-  assert.ok(src.includes('getSedes') && src.includes('getContacto'));
-  assert.ok(src.includes('/universidad/resena-historica'));
+  assert.ok(sources['Sedes.tsx'].includes('getSedes'));
+  assert.ok(sources['ContactoFooter.tsx'].includes('getContacto'));
+  assert.ok(sources['UniversidadLanding.tsx'].includes('/universidad/resena-historica'));
   // Any asset filename is fine; it just has to come from the assets folder.
-  assert.match(src, /from '\.\.\/\.\.\/assets\/logo\.[a-z]+'/);
+  assert.match(sources['Simbolos.tsx'], /from '\.\.\/\.\.\/assets\/logo\.[a-z]+'/);
 });
 
 test('static sections never depend on the network', () => {
-  const staticSections = src.slice(0, src.indexOf('const SedesBlock'));
-  assert.ok(!/useEffect\(|useState\(|getSedes\(|getContacto\(/.test(staticSections));
+  for (const file of STATIC_COMPONENTS) {
+    assert.ok(
+      !/useEffect\(|useState\(|getSedes\(|getContacto\(/.test(sources[file]),
+      `${file} should stay static`
+    );
+  }
 });
 
 // Material Symbols has no third-party brand logos, so the social marks are
 // inline SVG. This pins that decision: no generic Material glyph for a network.
 test('social networks use their own monochrome mark', () => {
-  assert.ok(!/icon: '(public|groups|share)'/.test(src));
+  const contact = sources['ContactoFooter.tsx'];
+  assert.ok(!/icon: '(public|groups|share)'/.test(contact));
   for (const brand of ['instagram', 'facebook', 'youtube']) {
-    assert.ok(src.includes(`brand: '${brand}'`), brand);
+    assert.ok(contact.includes(`brand: '${brand}'`), brand);
     assert.ok(socialIconSrc.includes(`${brand}:`), brand);
   }
   assert.ok(socialIconSrc.includes('fill="currentColor"'));
