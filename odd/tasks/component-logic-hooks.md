@@ -25,7 +25,7 @@ Runner: `npm test` + `npx tsc --noEmit` + `npm run lint` + `npm run build` en `u
 - [x] T3 — Fase 3: DecretoCreación (`useDecretoCreacion` + renderer `decretoContenido.tsx`). Specs: S1, S3, S4, S5. Renderer extraído a `decretoContenido.tsx` (`renderDecretoContenido`).
 - [x] T4 — Fase 4: Libros (`LibrosPage`, `LibrosFilterProvider`, `BookCard`, `BookMetaInfo`, `BookRating`, `LibrosSortBar`, `LibrosToolbar`, `PaginationControls`). Specs: S1, S3, S4, S5. Hooks: `useLibrosPage.ts`, `useLibrosFilterProvider.ts`, `useBookCard.ts`, `useBookMetaInfo.ts`, `useBookRating.ts`, `useLibrosSortBar.ts`, `useLibrosToolbar.ts`, `usePaginationControls.ts`.
 - [x] T5 — Fase 5: Oferta Académica y Postgrado (`OfertaAcademicaPage`, `CareerCard`, `CareerSearch`, `OfertaPostGrado`, `OfertaAcademica`, `OfertaAcademicaItem`, `NoConducente`, `CreacionIntelectual`, `ProgramaDetalle`). Specs: S1, S3, S4, S5. Hooks: `useOfertaAcademicaPage.ts`, `useCareerCard.ts`, `useCareerSearch.ts`, `useOfertaPostGrado.ts`, `useOfertaAcademica.ts`, `useOfertaAcademicaItem.ts`, `useNoConducente.ts`, `useCreacionIntelectual.ts`, `useProgramaDetalle.ts`.
-- [ ] T6 — Fase 6: Layout y navegación (`Index`, `Sidebar`, `NavigationDrawer`). Specs: S1, S3, S4, S5.
+- [x] T6 — Fase 6: Layout y navegación (`Index`, `Sidebar`, `NavigationDrawer`). Specs: S1, S3, S4, S5. Hooks: `useIndex.ts`, `useSidebar.ts`, `navigation/useNavigationDrawer.ts`.
 - [ ] T7 — Fase 7: Datos estáticos restantes (`UniversidadLanding`, `MisionYVision`, `ObjetivosInstitucionales`, `Simbolos`, `ImportanciaSurDelLago`, `Extension`). Specs: S1, S2, S3, S4, S5.
 - [ ] T8 — Verificación final y cierre de la feature. Specs: S1–S6.
 
@@ -44,3 +44,5 @@ L5 (fase 3) — `DecretoCreacion` extraído a `useDecretoCreacion.ts`; parser ma
 L6 (fase 4) — Libros: 8 hooks (`useLibrosPage`, `useLibrosFilterProvider`, `useBookCard`, `useBookMetaInfo`, `useBookRating`, `useLibrosSortBar`, `useLibrosToolbar`, `usePaginationControls`); componentes visuales sin cambios de markup. Verificación: `npm test` 9/9, `tsc` 0, `lint` 0, `build` 0.
 
 L7 (fase 5) — Oferta Académica y Postgrado: 9 hooks; datos de carreras/programas movidos a los hooks. Verificación: `npm test` 9/9, `tsc` 0, `lint` 0, `build` 0.
+
+L8 (fase 6) — Layout y navegación: `Index`/`Sidebar`/`NavigationDrawer` extraídos a `useIndex.ts`, `useSidebar.ts`, `navigation/useNavigationDrawer.ts` (efectos de foco/escape/overflow y estado del drawer incluidos). Verificación: `npm test` 9/9, `tsc` 0, `lint` 0, `build` 0.

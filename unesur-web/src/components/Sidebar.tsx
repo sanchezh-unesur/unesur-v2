@@ -1,7 +1,6 @@
 import { Link } from 'react-router';
 import { LibrosCategoryList } from './Libros/LibrosCategoryNav';
-import { useLibrosFilter } from './Libros/librosFilterContext';
-import { getNavSection } from './navigation/navConfig';
+import { useSidebar } from './useSidebar';
 
 export type SidebarSection =
   | 'universidad'
@@ -17,15 +16,20 @@ type SidebarProps = {
 };
 
 const Sidebar = ({ section }: SidebarProps) => {
-  const items = getNavSection(section)?.items ?? [];
-  const { categories, selectedCategoryId, selectCategory } = useLibrosFilter();
+  const {
+    items,
+    categories,
+    selectedCategoryId,
+    selectCategory,
+    isFondoEditorial,
+  } = useSidebar(section);
 
   return (
     <aside
       aria-label="Navegación principal"
       className="w-72 flex-shrink-0 border-r border-slate-200 bg-white hidden md:flex flex-col z-20"
     >
-      {section === 'fondo-editorial' ? (
+      {isFondoEditorial ? (
         <div className="flex-1 px-4 mt-4 overflow-y-auto">
           <LibrosCategoryList categories={categories} selectedId={selectedCategoryId} onSelect={selectCategory} />
         </div>

@@ -1,14 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation, NavLink } from 'react-router';
+import { Link, NavLink } from 'react-router';
 import type { SidebarSection } from '../Sidebar';
 import { LibrosCategoryList } from '../Libros/LibrosCategoryNav';
-import { useLibrosFilter } from '../Libros/librosFilterContext';
-import { getNavSection, hasNestedContent, navConfig, type NavSection } from './navConfig';
-
-type DrawerLevel =
-  | { kind: 'top' }
-  | { kind: 'nested'; section: SidebarSection }
-  | { kind: 'academia' };
+import { useNavigationDrawer } from './useNavigationDrawer';
+import { getNavSection, navConfig, type NavSection } from './navConfig';
 
 type NavigationDrawerProps = {
   open: boolean;
@@ -52,52 +46,21 @@ const NavigationDrawer = ({
   activeSection,
   id,
 }: NavigationDrawerProps) => {
-  const { pathname } = useLocation();
-  const { categories, selectedCategoryId, selectCategory } = useLibrosFilter();
-  const panelRef = useRef<HTMLDivElement>(null);
-  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
-  const [level, setLevel] = useState<DrawerLevel>({ kind: 'top' });
-
-  useEffect(() => {
-    if (!open) return;
-    previouslyFocusedRef.current =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    setLevel(hasNestedContent(activeSection) ? { kind: 'nested', section: activeSection } : { kind: 'top' });
-    panelRef.current?.focus();
-  }, [open, activeSection]);
-
-  useEffect(() => {
-    if (open) return;
-    setLevel({ kind: 'top' });
-    previouslyFocusedRef.current?.focus();
-    previouslyFocusedRef.current = null;
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [open, onClose]);
-
-  useEffect(() => {
-    if (!open) return;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [open]);
+  const {
+    pathname,
+    categories,
+    selectedCategoryId,
+    panelRef,
+    level,
+    isTopLevelActive,
+    sectionLabelForHeader,
+    goToTop,
+    openAcademia,
+    openNested,
+    selectCategoryAndClose,
+  } = useNavigationDrawer({ open, onClose, activeSection });
 
   if (!open) return null;
-
-  const isTopLevelActive = (entry: NavSection): boolean => {
-    if ('children' in entry) {
-      return activeSection === 'academia-pregrado' || activeSection === 'academia-postgrado';
-    }
-    return entry.id === activeSection;
-  };
 
   const renderTopLevelEntry = (entry: NavSection) => {
     const active = isTopLevelActive(entry);
@@ -106,7 +69,7 @@ const NavigationDrawer = ({
       return (
         <button
           type="button"
-          onClick={() => setLevel({ kind: 'academia' })}
+          onClick={openAcademia}
           className={itemClass(active)}
         >
           <span className="flex items-center gap-3 text-sm font-bold uppercase tracking-wider">
@@ -140,7 +103,7 @@ const NavigationDrawer = ({
     return (
       <button
         type="button"
-        onClick={() => setLevel({ kind: 'nested', section: entry.id })}
+        onClick={() => openNested(entry.id)}
         className={itemClass(active)}
       >
         <span className="flex items-center gap-3 text-sm font-bold uppercase tracking-wider">
@@ -170,17 +133,14 @@ const NavigationDrawer = ({
 
     return (
       <>
-        {backButtonRow(() => setLevel({ kind: 'top' }))}
+        {backButtonRow(goToTop)}
         {sectionLabel(leaf.label, isActiveSection)}
         {section === 'fondo-editorial' ? (
           <div className="py-2">
             <LibrosCategoryList
               categories={categories}
               selectedId={selectedCategoryId}
-              onSelect={(id) => {
-                selectCategory(id);
-                onClose();
-              }}
+              onSelect={selectCategoryAndClose}
             />
           </div>
         ) : (
@@ -215,7 +175,7 @@ const NavigationDrawer = ({
 
     return (
       <>
-        {backButtonRow(() => setLevel({ kind: 'top' }))}
+        {backButtonRow(goToTop)}
         {sectionLabel('Academia', academiaActive)}
         <nav aria-label="Academia" className="p-2">
           <ul className="space-y-1">
@@ -235,7 +195,7 @@ const NavigationDrawer = ({
             <li>
               <button
                 type="button"
-                onClick={() => setLevel({ kind: 'nested', section: 'academia-postgrado' })}
+                onClick={() => openNested('academia-postgrado')}
                 className={itemClass(postgradoActive)}
               >
                 <span className="flex items-center gap-3">
@@ -254,9 +214,6 @@ const NavigationDrawer = ({
       </>
     );
   };
-
-  const sectionLabelForHeader =
-    level.kind === 'top' ? 'Secciones' : level.kind === 'academia' ? 'Academia' : getNavSection(level.section)?.label ?? '';
 
   return (
     <div
