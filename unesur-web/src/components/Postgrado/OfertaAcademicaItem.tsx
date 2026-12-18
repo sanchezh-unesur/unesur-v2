@@ -1,5 +1,5 @@
-import { useState } from 'react';
 import { Link } from 'react-router';
+import { useOfertaAcademicaItem } from './useOfertaAcademicaItem';
 
 interface OfertaAcademicaItemProps {
     id: string;
@@ -11,11 +11,8 @@ interface OfertaAcademicaItemProps {
 }
 
 export const OfertaAcademicaItem = ({ id, image, title, icon, description, items }: OfertaAcademicaItemProps) => {
-    const [expanded, setExpanded] = useState<string | null>(null);
+    const { isExpanded, toggle } = useOfertaAcademicaItem(id);
 
-    const toggle = (id: string) => {
-        setExpanded((prev) => (prev === id ? null : id));
-    };
     return (
         <div
             key={id}
@@ -47,16 +44,16 @@ export const OfertaAcademicaItem = ({ id, image, title, icon, description, items
                     {items.length > 0 && (
                         <div className="mt-auto">
                             <button
-                                onClick={() => toggle(id)}
+                                onClick={toggle}
                                 className="inline-flex items-center gap-2 bg-primary text-white text-[10px] font-black uppercase tracking-[0.2em] px-5 py-3 hover:bg-primary/90 active:translate-y-0.5 transition-all shadow-lg"
                             >
                                 <span className="material-symbols-outlined text-base">
-                                    {expanded === id ? 'expand_less' : 'expand_more'}
+                                    {isExpanded ? 'expand_less' : 'expand_more'}
                                 </span>
-                                {expanded === id ? 'Ocultar programas' : 'Ver programas'}
+                                {isExpanded ? 'Ocultar programas' : 'Ver programas'}
                             </button>
 
-                            {expanded === id && (
+                            {isExpanded && (
                                 <div className="mt-4 border-t border-slate-100 pt-4 space-y-2">
                                     {items.map((item, i) => (
                                         <Link

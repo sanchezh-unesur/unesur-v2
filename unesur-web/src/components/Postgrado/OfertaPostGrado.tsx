@@ -1,29 +1,14 @@
-import { useState } from 'react';
 import { Link } from 'react-router';
 import type { OfertaPostGrado as OfertaPostGradoType } from '../../types/postgrado';
-
-const ICONO_TIPO: Record<string, string> = {
-  doctorado: 'school',
-  maestria: 'workspace_premium',
-  especialidad: 'emoji_events',
-};
-
-const ETIQUETA_TIPO: Record<string, string> = {
-  doctorado: 'Doctorado',
-  maestria: 'Maestría',
-  especialidad: 'Especialidad',
-};
+import { useOfertaPostGrado } from './useOfertaPostGrado';
 
 interface Props {
   programa: OfertaPostGradoType;
 }
 
 const OfertaPostGrado = ({ programa }: Props) => {
-  const [seccionExpandida, setSeccionExpandida] = useState<string | null>(null);
-
-  const toggleSeccion = (id: string) => {
-    setSeccionExpandida((prev) => (prev === id ? null : id));
-  };
+  const { seccionExpandida, toggleSeccion, iconoTipo, etiquetaTipo } =
+    useOfertaPostGrado(programa);
 
   return (
     <div className="flex-1 flex flex-col grid-pattern relative">
@@ -42,12 +27,12 @@ const OfertaPostGrado = ({ programa }: Props) => {
           </nav>
           <div className="flex items-center gap-5">
             <span className="material-symbols-outlined text-white text-5xl">
-              {ICONO_TIPO[programa.tipo]}
+              {iconoTipo}
             </span>
             <div>
               <div className="inline-block bg-secondary/20 border border-secondary/40 px-3 py-1 mb-3">
                 <span className="text-[10px] font-black text-secondary uppercase tracking-[0.2em]">
-                  {ETIQUETA_TIPO[programa.tipo]}
+                  {etiquetaTipo}
                 </span>
               </div>
               <h1 className="text-3xl md:text-4xl font-black text-white uppercase tracking-tighter">

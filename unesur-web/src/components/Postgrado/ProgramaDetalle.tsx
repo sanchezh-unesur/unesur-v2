@@ -1,10 +1,9 @@
-import { useParams, Link } from 'react-router';
-import { programasPostgrado } from '../../data/programasPostgrado';
+import { useProgramaDetalle } from './useProgramaDetalle';
+import { Link } from 'react-router';
 import OfertaPostGrado from './OfertaPostGrado';
 
 const ProgramaDetalle = () => {
-  const { id } = useParams<{ id: string }>();
-  const programa = programasPostgrado.find((p) => p.id === id);
+  const { id, programa } = useProgramaDetalle();
 
   if (!programa) {
     return (

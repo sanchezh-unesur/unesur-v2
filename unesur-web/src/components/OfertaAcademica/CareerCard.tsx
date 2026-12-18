@@ -1,18 +1,15 @@
-import { Career } from '../../../models/career';
+import type { Career } from '../../../models/career';
+import { useCareerCard } from './useCareerCard';
 
 interface CareerCardProps {
   career: Career;
   onViewDetails: (career: Career) => void;
 }
 
-const modalityColors: Record<string, string> = {
-  'Presencial': 'bg-primary text-white',
-  'Virtual': 'bg-secondary text-white',
-  'B-learning': 'bg-slate-700 text-white',
-  'Distancia': 'bg-slate-500 text-white',
-};
-
 const CareerCard = ({ career, onViewDetails }: CareerCardProps) => {
+  const { getModalityClass, durationLabel, academicRegimeLabel, handleViewDetails } =
+    useCareerCard(career, onViewDetails);
+
   return (
     <div className="bg-white border border-slate-200  relative group overflow-hidden hover:border-primary/50 transition-colors">
       <div className="absolute top-0 left-0 w-1 h-full bg-primary"></div>
@@ -36,8 +33,7 @@ const CareerCard = ({ career, onViewDetails }: CareerCardProps) => {
                   {career.modalities?.map((mod) => (
                     <span
                       key={mod}
-                      className={`text-[9px] font-black uppercase tracking-wider px-2 py-1 ${modalityColors[mod] || 'bg-slate-200 text-slate-700'
-                        }`}
+                      className={`text-[9px] font-black uppercase tracking-wider px-2 py-1 ${getModalityClass(mod)}`}
                     >
                       {mod}
                     </span>
@@ -49,14 +45,14 @@ const CareerCard = ({ career, onViewDetails }: CareerCardProps) => {
 
               <div>
                 <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Duración</span>
-                <p className="font-bold text-slate-900 mt-0.5">{career.duration} {career.durationText ? career.durationText : 'años'}</p>
+                <p className="font-bold text-slate-900 mt-0.5">{durationLabel}</p>
               </div>
 
               <div className="hidden sm:block w-px h-8 bg-slate-200 self-center" />
 
               <div>
                 <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Regimen académico</span>
-                <p className="font-bold text-slate-900 mt-0.5">{career.academicRegime} {career.academicRegimeText ? career.academicRegimeText : 'semestres'}</p>
+                <p className="font-bold text-slate-900 mt-0.5">{academicRegimeLabel}</p>
               </div>
 
               {career.additionalRequirement && (
@@ -74,7 +70,7 @@ const CareerCard = ({ career, onViewDetails }: CareerCardProps) => {
           </div>
           <div className="flex-shrink-0 self-start lg:self-center w-full lg:w-auto">
             <button
-              onClick={() => onViewDetails(career)}
+              onClick={handleViewDetails}
               className="block w-full lg:w-auto text-center px-6 py-3 bg-primary text-white text-[10px] font-black uppercase tracking-[0.2em] hover:bg-primary/90 transition-all shadow-lg active:translate-y-0.5"
             >
               Plan de Estudio
