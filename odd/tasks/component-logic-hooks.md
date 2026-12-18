@@ -21,7 +21,7 @@ Runner: `npm test` + `npx tsc --noEmit` + `npm run lint` + `npm run build` en `u
 ## Tasks
 
 - [x] T1 — Fase 1: Universidad (`ContactoFooter`, `Sedes`). Specs: S1, S3, S4, S5. Hook: `useContactoFooter.ts`, `useSedes.ts`; tests actualizados para leer hooks.
-- [ ] T2 — Fase 2: Autoridades y Reseña Histórica (`Autoridades`, `AutoridadCard`, `ResenaHistorica` + `ResenaTimelineCard`, `ResenaDetalle`). Specs: S1, S3, S4, S5.
+- [x] T2 — Fase 2: Autoridades y Reseña Histórica (`Autoridades`, `AutoridadCard`, `ResenaHistorica` + `ResenaTimelineCard`, `ResenaDetalle`). Specs: S1, S3, S4, S5. Hooks: `useAutoridades.ts`, `useAutoridadCard.ts`, `useResenaHistorica.ts`, `useResenaTimelineCard.ts`, `useResenaDetalle.ts`.
 - [ ] T3 — Fase 3: DecretoCreación (`useDecretoCreacion` + renderer `decretoContenido.tsx`). Specs: S1, S3, S4, S5.
 - [ ] T4 — Fase 4: Libros (`LibrosPage`, `LibrosFilterProvider`, `BookCard`, `BookMetaInfo`, `BookRating`, `LibrosSortBar`, `LibrosToolbar`, `PaginationControls`). Specs: S1, S3, S4, S5.
 - [ ] T5 — Fase 5: Oferta Académica y Postgrado (`OfertaAcademicaPage`, `CareerCard`, `CareerSearch`, `OfertaPostGrado`, `OfertaAcademica`, `OfertaAcademicaItem`, `NoConducente`, `CreacionIntelectual`, `ProgramaDetalle`). Specs: S1, S3, S4, S5.
@@ -36,3 +36,5 @@ L1 (2026-12-18, pedido original): «Muchas gracias, se viene otro cambio bastant
 L2 — Plan aceptado por el entorno: branch `refactor/component-hooks`, feature doc creado antes del primer write; 7 fases con verificación completa por fase y commit por fase. Se creó el repo feature doc y se inicializó CodeGraph (`.codegraph/` ignorado por git).
 
 L3 (fase 1) — `ContactoFooter` y `Sedes` extraídos a `useContactoFooter.ts` y `useSedes.ts`. `tests/universidad-landing.copy.test.mjs` ahora lee también los `.ts` de hooks. Verificación: `npm test` 9/9, `tsc` 0, `lint` 0, `build` 0.
+
+L4 (fase 2) — `Autoridades`/`AutoridadCard` y `ResenaHistorica`/`ResenaTimelineCard`/`ResenaDetalle` extraídos a 5 hooks. Verificación: `npm test` 9/9, `tsc` 0, `lint` 0, `build` 0.

@@ -1,26 +1,12 @@
-import { strapiMediaUrl, type Autoridad } from '../../lib/strapi';
+import type { Autoridad } from '../../lib/strapi';
+import { useAutoridadCard } from './useAutoridadCard';
 
 interface AutoridadCardProps {
   authority: Autoridad;
 }
 
-// Initials fallback shown when the authority has no photo.
-function getInitials(authority: Autoridad): string {
-  const first = authority.nombre.trim().charAt(0);
-  const last = authority.apellido.trim().charAt(0);
-  return `${first}${last}`.toUpperCase() || 'UN';
-}
-
-// Plain-text biography preview; collapses runs of whitespace.
-function getBiographyPreview(biography?: string): string {
-  if (!biography) return '';
-  return biography.replace(/\s+/g, ' ').trim();
-}
-
 const AutoridadCard = ({ authority }: AutoridadCardProps) => {
-  const fullName = `${authority.nombre} ${authority.apellido}`.trim();
-  const photoUrl = authority.foto ? strapiMediaUrl(authority.foto.url) : '';
-  const biography = getBiographyPreview(authority.biografia);
+  const { fullName, photoUrl, biography, initials } = useAutoridadCard(authority);
 
   return (
     <article className="bg-white p-8 border border-slate-200 shadow-sm geometric-accent flex flex-col">
@@ -37,7 +23,7 @@ const AutoridadCard = ({ authority }: AutoridadCardProps) => {
             aria-hidden="true"
             className="h-24 w-24 flex items-center justify-center bg-primary/10 text-primary text-3xl font-black flex-shrink-0"
           >
-            {getInitials(authority)}
+            {initials}
           </div>
         )}
         <div className="min-w-0">
