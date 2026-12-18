@@ -39,9 +39,10 @@ const ContactItem = ({ icon, brand, label, children }: ContactItemProps) => (
   </div>
 );
 
-// Contact footer: independent fetch/state at the page-layout level. Handles
-// render as plain text; only values that already are absolute URLs render as
-// links (no URL guessing).
+// General contact footer: rendered at the end of the app's scrollable content
+// so it appears when the page ends and sits at the bottom on short pages.
+// Independent fetch/state. Handles render as plain text; only values that
+// already are absolute URLs render as links (no URL guessing).
 const ContactoFooter = () => {
   const [contacto, setContacto] = useState<ContactoData | null>(null);
   const [loadState, setLoadState] = useState<LoadState>('loading');
@@ -118,70 +119,65 @@ const ContactoFooter = () => {
         )}
 
         {loadState === 'ready' && contacto && (
-          <div className="space-y-8">
-            {(contacto.direccionPrincipal || contacto.direccionRectorado) && (
-              <div className="space-y-5">
-                {contacto.direccionPrincipal && (
-                  <ContactItem icon="place" label="Dirección principal">
-                    {contacto.direccionPrincipal}
-                  </ContactItem>
-                )}
-                {contacto.direccionRectorado && (
-                  <ContactItem icon="account_balance" label="Rectorado">
-                    {contacto.direccionRectorado}
-                  </ContactItem>
-                )}
-              </div>
-            )}
+          <div className="grid gap-8 md:grid-cols-3">
+            <div className="space-y-5">
+              {contacto.direccionPrincipal && (
+                <ContactItem icon="place" label="Dirección principal">
+                  {contacto.direccionPrincipal}
+                </ContactItem>
+              )}
+              {contacto.direccionRectorado && (
+                <ContactItem icon="account_balance" label="Rectorado">
+                  {contacto.direccionRectorado}
+                </ContactItem>
+              )}
+            </div>
 
-            {contacto.telefonos.length > 0 && (
-              <ContactItem icon="call" label="Teléfonos">
-                <ul className="space-y-1">
-                  {contacto.telefonos.map((telefono) => (
-                    <li key={telefono}>{telefono}</li>
-                  ))}
-                </ul>
-              </ContactItem>
-            )}
+            <div className="space-y-5">
+              {contacto.telefonos.length > 0 && (
+                <ContactItem icon="call" label="Teléfonos">
+                  <ul className="space-y-1">
+                    {contacto.telefonos.map((telefono) => (
+                      <li key={telefono}>{telefono}</li>
+                    ))}
+                  </ul>
+                </ContactItem>
+              )}
 
-            {contacto.email && (
-              <ContactItem icon="mail" label="Correo electrónico">
-                <a
-                  href={`mailto:${contacto.email}`}
-                  className="text-primary underline underline-offset-2 hover:text-primary/80 font-semibold"
+              {contacto.email && (
+                <ContactItem icon="mail" label="Correo electrónico">
+                  <a
+                    href={`mailto:${contacto.email}`}
+                    className="text-primary underline underline-offset-2 hover:text-primary/80 font-semibold"
+                  >
+                    {contacto.email}
+                  </a>
+                </ContactItem>
+              )}
+            </div>
+
+            <div className="space-y-5">
+              {socials.map((social) => (
+                <ContactItem
+                  key={social.label}
+                  brand={social.brand}
+                  label={social.label}
                 >
-                  {contacto.email}
-                </a>
-              </ContactItem>
-            )}
-
-            {socials.length > 0 && (
-              <div>
-                <p className={`${LABEL_CLASSES} mb-4`}>Redes sociales</p>
-                <div className="grid gap-5 md:grid-cols-3">
-                  {socials.map((social) => (
-                    <ContactItem
-                      key={social.label}
-                      brand={social.brand}
-                      label={social.label}
+                  {social.value && isUrl(social.value) ? (
+                    <a
+                      href={social.value}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-primary underline underline-offset-2 hover:text-primary/80 font-semibold"
                     >
-                      {social.value && isUrl(social.value) ? (
-                        <a
-                          href={social.value}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-primary underline underline-offset-2 hover:text-primary/80 font-semibold"
-                        >
-                          {social.value}
-                        </a>
-                      ) : (
-                        social.value
-                      )}
-                    </ContactItem>
-                  ))}
-                </div>
-              </div>
-            )}
+                      {social.value}
+                    </a>
+                  ) : (
+                    social.value
+                  )}
+                </ContactItem>
+              ))}
+            </div>
           </div>
         )}
       </div>

@@ -407,7 +407,7 @@ const DecretoCreacion = () => {
   const fecha = formatFecha(decreto?.fechaPublicacion);
 
   return (
-    <div className="flex-1 flex flex-col overflow-y-auto grid-pattern relative">
+    <div className="flex-1 flex flex-col grid-pattern relative">
       <Header
         breadcrumbs={[{ label: 'Universidad', url: '/' }, { label: 'Decreto de Creación' }]}
         title={decreto?.titulo || 'Decreto de Creación'}

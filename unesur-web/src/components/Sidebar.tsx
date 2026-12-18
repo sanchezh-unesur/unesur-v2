@@ -24,7 +24,6 @@ const Sidebar = ({ section }: SidebarProps) => {
     <aside
       aria-label="Navegación principal"
       className="w-72 flex-shrink-0 border-r border-slate-200 bg-white hidden md:flex flex-col z-20"
-      style={{ marginTop: '64px' }}
     >
       {section === 'fondo-editorial' ? (
         <div className="flex-1 px-4 mt-4 overflow-y-auto">

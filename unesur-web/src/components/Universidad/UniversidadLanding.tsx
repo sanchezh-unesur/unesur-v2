@@ -1,6 +1,5 @@
 import { Link } from 'react-router';
 import { Header } from '../Postgrado/common/Header';
-import ContactoFooter from './ContactoFooter';
 import SectionHeading from './SectionHeading';
 import { LABEL_CLASSES, LEAD_CLASSES, SECTION_CARD } from './sectionStyles';
 
@@ -31,7 +30,7 @@ const UniversidadLanding = () => (
   // Block flow, not a fixed-height flex column: a flex column lets children
   // shrink, which collapsed the Header (overflow-hidden => min-height 0) once
   // the page grew past one viewport.
-  <div className="flex-1 overflow-y-auto grid-pattern relative">
+  <div className="flex-1 grid-pattern relative">
     <Header
       title="Universidad"
       icon="account_balance"
@@ -95,8 +94,6 @@ const UniversidadLanding = () => (
         </dl>
       </section>
     </div>
-
-    <ContactoFooter />
   </div>
 );
 

@@ -40,7 +40,7 @@ const ORG_UNITS = [
 
 const CreacionIntelectual = () => {
   return (
-    <div className="flex-1 flex flex-col overflow-y-auto grid-pattern relative">
+    <div className="flex-1 flex flex-col grid-pattern relative">
       {/* <div className="bg-primary border-b-2 border-secondary px-8 py-10">
         <div className="max-w-7xl mx-auto w-full">
           <nav className="flex items-center gap-2 text-[10px] font-black text-white/60 uppercase tracking-wider mb-4">

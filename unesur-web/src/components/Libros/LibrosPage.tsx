@@ -108,7 +108,7 @@ const LibrosPage = ({
   const selectedCategoryName = findCategoryName(categories, selectedCategoryId);
 
   return (
-    <div className="flex-1 flex flex-col overflow-y-auto grid-pattern relative">
+    <div className="flex-1 flex flex-col grid-pattern relative">
       <LibrosHeader
         title="Biblioteca Digital"
         subtitle="Repositorio de libros, publicaciones académicas y material editorial del Fondo Editorial UNESUR."

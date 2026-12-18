@@ -15,6 +15,10 @@ const sources = Object.fromEntries(
 );
 const src = componentFiles.map((name) => sources[name]).join('\n');
 const socialIconSrc = sources['SocialIcon.tsx'];
+const indexSrc = readFileSync(
+  new URL('../src/components/Index.tsx', import.meta.url),
+  'utf8'
+);
 
 const STATIC_COMPONENTS = [
   'UniversidadLanding.tsx',
@@ -74,11 +78,19 @@ test('content lives in individual section components, not in the landing', () =>
   }
 });
 
-test('contact is converted into the page-layout footer', () => {
+test('contact is the general layout footer, not a landing section', () => {
   assert.match(sources['ContactoFooter.tsx'], /<footer\b/);
-  const landing = sources['UniversidadLanding.tsx'];
-  const contentEnd = landing.search(/<\/div>\s*<ContactoFooter \/>/);
-  assert.ok(contentEnd > -1, 'footer should render after the content container');
+  assert.ok(indexSrc.includes("import ContactoFooter from './Universidad/ContactoFooter';"));
+  assert.ok(indexSrc.includes('<ContactoFooter />'));
+  assert.ok(
+    indexSrc.indexOf('<ContactoFooter />') > indexSrc.indexOf('<Outlet />'),
+    'footer should render in the app shell after the routed page'
+  );
+  assert.ok(
+    /<main[^>]*>[\s\S]*<Outlet \/>[\s\S]*<ContactoFooter \/>[\s\S]*<\/main>/.test(indexSrc),
+    'footer should live inside the main scroll container under the routed page'
+  );
+  assert.ok(!sources['UniversidadLanding.tsx'].includes('ContactoFooter'));
 });
 
 test('landing fetches only through the two data-layer blocks', () => {

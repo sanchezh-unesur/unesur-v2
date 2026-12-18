@@ -114,7 +114,7 @@ const ResenaHistorica = () => {
   const retryLoad = () => setReloadToken((token) => token + 1);
 
   return (
-    <div className="flex-1 flex flex-col overflow-y-auto grid-pattern relative">
+    <div className="flex-1 flex flex-col grid-pattern relative">
       <Header
         breadcrumbs={[{ label: 'Universidad', url: '/' }, { label: 'Reseña Histórica' }]}
         title="Reseña Histórica"

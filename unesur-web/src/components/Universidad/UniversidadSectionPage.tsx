@@ -14,7 +14,7 @@ const UniversidadSectionPage = ({
   description,
   children,
 }: UniversidadSectionPageProps) => (
-  <div className="flex-1 overflow-y-auto grid-pattern relative">
+  <div className="flex-1 grid-pattern relative">
     <Header
       breadcrumbs={[{ label: 'Universidad', url: '/' }, { label: title }]}
       title={title}

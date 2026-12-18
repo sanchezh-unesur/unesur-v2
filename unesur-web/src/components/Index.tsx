@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { useState, useRef, useEffect } from 'react';
 import Sidebar from './Sidebar';
+import ContactoFooter from './Universidad/ContactoFooter';
 import { LibrosFilterProvider } from './Libros/librosFilterContext';
 import NavigationDrawer from './navigation/NavigationDrawer';
 import { getActiveSection, navConfig, type NavSection, type NavSectionGroup } from './navigation/navConfig';
@@ -32,7 +33,7 @@ const Index = () => {
 
   return (
     <LibrosFilterProvider>
-      <div className="flex h-screen overflow-hidden">
+      <div className="flex h-screen flex-col overflow-hidden">
       {/* Horizontal Menu - Top */}
       <div className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-slate-200 h-16 flex items-center px-6">
         <div className="flex items-center gap-8">
@@ -115,12 +116,19 @@ const Index = () => {
         </div>
       </div>
 
-      <Sidebar section={activeSection} />
+      <div className="flex flex-1 min-h-0" style={{ marginTop: '64px' }}>
+        <Sidebar section={activeSection} />
 
-      {/* Main Content Area */}
-      <main className="flex-1 flex flex-col overflow-y-auto relative" style={{ marginTop: '64px' }}>
-        <Outlet />
-      </main>
+        {/* Main Content Area: the only scroll container, content then footer */}
+        <main className="flex-1 min-w-0 min-h-0 overflow-y-auto relative">
+          <div className="min-h-full flex flex-col">
+            <div className="flex-1 flex flex-col">
+              <Outlet />
+            </div>
+            <ContactoFooter />
+          </div>
+        </main>
+      </div>
 
       <NavigationDrawer
           id="navigation-drawer"
